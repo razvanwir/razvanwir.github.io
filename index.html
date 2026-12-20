@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Razvan — aspiring L1 IT support specialist from Romania. Python, Go and JavaScript tools for networking, diagnostics and troubleshooting.">
+  <title>Razvan — Aspiring L1 IT Support</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0f14'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' fill='%233ddc97' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="#top" aria-label="Razvan, back to top">
+        <span class="logo-mark" aria-hidden="true">~/</span>razvanwir
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-cta" href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container" id="top" aria-labelledby="hero-heading">
+      <p class="hero-eyebrow reveal"><span class="status-dot" aria-hidden="true"></span> Open to remote L1 IT support roles</p>
+      <h1 id="hero-heading" class="reveal">Hi, I'm <span class="accent">Razvan</span>.</h1>
+      <p class="hero-role reveal" aria-label="Aspiring L1 IT support specialist">
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <span id="typed" aria-hidden="true"></span><span class="cursor" aria-hidden="true"></span>
+      </p>
+      <p class="hero-text reveal">
+        I build small, honest tools for networking and troubleshooting —
+        the kind of utilities a support desk reaches for every day.
+        Every project ships with tests, a real README and CI.
+        <span class="ro-touch" lang="ro">Din România, cu drag de tehnologie.</span>
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#projects">See my projects</a>
+        <a class="btn btn-ghost" href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">github.com/razvanwir</a>
+      </div>
+      <ul class="hero-stats reveal" aria-label="Portfolio highlights">
+        <li><strong>5</strong><span>projects shipped</span></li>
+        <li><strong>99+</strong><span>automated tests</span></li>
+        <li><strong>3</strong><span>languages</span></li>
+        <li><strong>100%</strong><span>remote-ready</span></li>
+      </ul>
+    </section>
+
+    <!-- About -->
+    <section class="section container" id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="section-title reveal"><span class="section-index" aria-hidden="true">01.</span> About me</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm an aspiring <strong>L1 IT support</strong> specialist from Romania,
+            learning by shipping: instead of only reading about networks, I write
+            the tools that diagnose them — port scanners, log analyzers, uptime
+            checkers — and test them properly.
+          </p>
+          <p>
+            Right now I'm preparing for my <strong>bacalaureat</strong> (Romania's
+            high-school leaving exam) in <strong>summer 2027</strong>, humanities
+            track: Romanian, history and geography. Building in public keeps me
+            honest — every repository is a small promise kept.
+          </p>
+          <p>
+            My goal is a <strong>remote L1 helpdesk / IT support role</strong> where
+            I can do what these projects already practice: take a vague
+            "it doesn't work", narrow it down methodically, fix what's mine to
+            fix, and escalate the rest with a clear, ticket-ready summary.
+          </p>
+        </div>
+        <aside class="about-card reveal" aria-label="Quick facts">
+          <h3>Quick facts</h3>
+          <dl>
+            <div><dt>Location</dt><dd>Romania (remote)</dd></div>
+            <div><dt>Focus</dt><dd>L1 IT support &amp; networking</dd></div>
+            <div><dt>Languages</dt><dd>Romanian · English</dd></div>
+            <div><dt>Currently</dt><dd>Bacalaureat prep, summer 2027</dd></div>
+            <div><dt>Looking for</dt><dd>Remote L1 IT support role</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section container" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section-title reveal"><span class="section-index" aria-hidden="true">02.</span> Projects</h2>
+      <p class="section-lead reveal">Real tools, built for real support work — plus one game, because learning should be fun.</p>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <header>
+            <span class="project-icon" aria-hidden="true">◉</span>
+            <span class="project-tests">45 tests</span>
+          </header>
+          <h3><a href="https://github.com/razvanwir/NetSweep" target="_blank" rel="noopener noreferrer">NetSweep</a></h3>
+          <p>Fast async network scanner: TCP/UDP port scanning, service and version detection, banner grabbing, SSL analysis and DNS enumeration.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>asyncio</li><li>Networking</li></ul>
+          <footer><a href="https://github.com/razvanwir/NetSweep" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></footer>
+        </article>
+
+        <article class="project-card reveal">
+          <header>
+            <span class="project-icon" aria-hidden="true">≣</span>
+            <span class="project-tests">24 tests</span>
+          </header>
+          <h3><a href="https://github.com/razvanwir/LogLens" target="_blank" rel="noopener noreferrer">LogLens</a></h3>
+          <p>Log analyzer CLI that auto-detects app, syslog and Apache/Nginx formats, groups repeated errors and builds an hourly timeline with HTTP stats.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>CLI</li><li>Sysadmin</li></ul>
+          <footer><a href="https://github.com/razvanwir/LogLens" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></footer>
+        </article>
+
+        <article class="project-card reveal">
+          <header>
+            <span class="project-icon" aria-hidden="true">✚</span>
+            <span class="project-tests">30 tests</span>
+          </header>
+          <h3><a href="https://github.com/razvanwir/NetDiag" target="_blank" rel="noopener noreferrer">NetDiag</a></h3>
+          <p>Network diagnostic CLI built for L1 support: DNS, ping, TCP ports, HTTP redirects and TLS certificate checks, ending in a ticket-ready verdict.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Diagnostics</li><li>IT Support</li></ul>
+          <footer><a href="https://github.com/razvanwir/NetDiag" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></footer>
+        </article>
+
+        <article class="project-card reveal">
+          <header>
+            <span class="project-icon" aria-hidden="true">♥</span>
+            <span class="project-tests">Go</span>
+          </header>
+          <h3><a href="https://github.com/razvanwir/UpWatch" target="_blank" rel="noopener noreferrer">UpWatch</a></h3>
+          <p>Concurrent uptime checker for HTTP(S) endpoints and TCP services — status, latency and TLS expiry warnings in one command, with watch mode and JSON output.</p>
+          <ul class="tags" aria-label="Technologies"><li>Go</li><li>Concurrency</li><li>Monitoring</li></ul>
+          <footer><a href="https://github.com/razvanwir/UpWatch" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></footer>
+        </article>
+
+        <article class="project-card project-card--play reveal">
+          <header>
+            <span class="project-icon" aria-hidden="true">◎</span>
+            <span class="project-tests">Playable</span>
+          </header>
+          <h3><a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">GeoQuiz România</a></h3>
+          <p lang="en">A geography quiz game about Romania — guess counties and cities against the clock. Built to make bacalaureat geography practice feel like a game.</p>
+          <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Game</li><li>Geography</li></ul>
+          <footer>
+            <a href="https://razvanwir.github.io/GeoQuiz/" target="_blank" rel="noopener noreferrer">Play it live ↗</a>
+            <a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section container" id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="section-title reveal"><span class="section-index" aria-hidden="true">03.</span> Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Languages</h3>
+          <ul>
+            <li>Python</li>
+            <li>Go</li>
+            <li>JavaScript</li>
+            <li>HTML &amp; CSS</li>
+            <li>Bash</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Networking</h3>
+          <ul>
+            <li>TCP/IP &amp; UDP</li>
+            <li>DNS &amp; DHCP</li>
+            <li>Port scanning</li>
+            <li>TLS / SSL basics</li>
+            <li>Subnetting</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Systems &amp; Tools</h3>
+          <ul>
+            <li>Linux</li>
+            <li>Git &amp; GitHub</li>
+            <li>CI with GitHub Actions</li>
+            <li>Log analysis</li>
+            <li>CLI tooling</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Support</h3>
+          <ul>
+            <li>Troubleshooting</li>
+            <li>Ticket triage</li>
+            <li>Escalation notes</li>
+            <li>Documentation</li>
+            <li>Customer patience</li>
+          </ul>
+        </div>
+      </div>
+      <p class="skills-note reveal">
+        Currently learning: CCNA fundamentals, Windows &amp; Microsoft 365 administration,
+        and PowerShell for support automation.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container contact" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="section-title reveal"><span class="section-index" aria-hidden="true">04.</span> Contact</h2>
+      <p class="contact-text reveal">
+        Looking for a remote L1 IT support hire who already builds the tools
+        of the trade? The fastest way to reach me is on GitHub — my code
+        speaks first, I answer right after.
+      </p>
+      <a class="btn btn-primary btn-large reveal" href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">
+        github.com/razvanwir ↗
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Razvan · Built with plain HTML, CSS &amp; JavaScript — no frameworks, no trackers.</p>
+      <p class="footer-ro" lang="ro">Mulțumesc pentru vizită!</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
