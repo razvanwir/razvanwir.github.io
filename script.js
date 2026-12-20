@@ -8,11 +8,11 @@
 
   /* ---------- Typing effect in the hero ---------- */
   var roles = [
-    "Aspiring L1 IT support specialist",
-    "Python & Go tool builder",
-    "Network troubleshooter",
-    "Bacalaureat candidate, summer 2027",
-    "Viitor coleg de echipă" // Romanian: "future teammate"
+    "netsweep -t 192.168.1.0/24",
+    "netdiag example.com --ports 80,443",
+    "loglens /var/log/syslog --level error",
+    "upwatch --file targets.txt --watch 60s",
+    "./hire-me --remote --l1"
   ];
 
   var typedEl = document.getElementById("typed");
@@ -148,7 +148,7 @@
     document.body.classList.toggle("xmas", xmasOn);
     if (xmasToggle) {
       xmasToggle.setAttribute("aria-pressed", String(xmasOn));
-      xmasToggle.textContent = "Christmas theme: " + (xmasOn ? "on" : "off");
+      xmasToggle.textContent = "[christmas: " + (xmasOn ? "on" : "off") + "]";
     }
     if (xmasOn) startSnow(); else stopSnow();
   }

@@ -1,18 +1,20 @@
 # razvanwir.github.io
 
-My personal portfolio site — dark, gaming-inspired, but built for
-employers: who I am, what I've shipped, and what I'm looking for
-(a remote L1 IT support role).
+My personal portfolio site — a terminal, because that's where I live:
+`razvan@lab:~$`. Who I am, what I've shipped, and what I'm
+looking for (a remote L1 IT support role).
 
 **Live:** https://razvanwir.netlify.app
 
 ## What's inside
 
-- **Hero** with a typing effect and an honest status line: open to
-  remote L1 IT support roles.
-- **About** — my path into IT support and the bacalaureat I'm
-  preparing for in summer 2027 (Romanian, history, geography).
-- **Projects** — [NetSweep](https://github.com/razvanwir/NetSweep),
+- **Hero** as a terminal session (`whoami`, `cat status.txt`) next to
+  a poster-size name, plus a status strip: Slănic, Prahova · remote
+  L1 target · bacalaureat summer 2027 · 200+ tests.
+- **01 README.md** — my path into IT support, how I work a ticket,
+  a neofetch-style fact block, and the bacalaureat I'm preparing
+  for in summer 2027 (Romanian, history, geography).
+- **02 projects** (`ls -la` table, hover to invert) — [NetSweep](https://github.com/razvanwir/NetSweep),
   [LogLens](https://github.com/razvanwir/LogLens),
   [NetDiag](https://github.com/razvanwir/NetDiag),
   [UpWatch](https://github.com/razvanwir/UpWatch) and
@@ -21,12 +23,12 @@ employers: who I am, what I've shipped, and what I'm looking for
   https://razvanwir-geoquiz.netlify.app).
   Current versions: NetSweep v1.3.2, LogLens/NetDiag/UpWatch v0.1.1,
   200+ automated tests across projects.
-- **Skills** — Python, Go, JavaScript, networking, Linux and
-  support fundamentals.
-- A compact Steam strip in About links my
+- **03 skills.conf** — languages, networking, systems and support
+  fundamentals, config-file style.
+- A compact Steam strip links my
   [Steam profile](https://steamcommunity.com/id/100deaths) (level 65):
   Counter-Strike 2, Farming Simulator 25, Assetto Corsa.
-- **Contact** — [GitHub](https://github.com/razvanwir),
+- **04 contact** — [GitHub](https://github.com/razvanwir),
   [Instagram](https://www.instagram.com/razvanwir),
   [Steam](https://steamcommunity.com/id/100deaths) and
   [TikTok](https://www.tiktok.com/@razvanwir).
