@@ -455,39 +455,43 @@ body {
   .btn, .project-card { transition: none; }
 }
 
-/* ---------- Steam / gaming ---------- */
-.steam-card {
-  max-width: 640px;
+/* ---------- Steam strip (compact, in About) ---------- */
+.steam-strip {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 0.8rem 1.6rem;
+  margin-top: 2rem; padding: 0.9rem 1.2rem;
   background: linear-gradient(145deg, #16202e, #10161f 60%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.6rem;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--muted); text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
-.steam-head { display: flex; align-items: center; gap: 1rem; }
-.steam-logo { width: 52px; height: 52px; color: #66c0f4; flex: none; }
-.steam-head h3 { margin: 0; font-size: 1.35rem; }
-.steam-sub { margin: 0.15rem 0 0; color: var(--muted); font-family: var(--mono); font-size: 0.85rem; }
+.steam-strip:hover { border-color: #2a4a63; }
+.steam-strip-id { display: flex; align-items: center; gap: 0.7rem; }
+.steam-logo { width: 30px; height: 30px; color: #66c0f4; flex: none; }
+.steam-strip-name { color: var(--text); font-weight: 600; }
 .steam-level {
-  margin-left: auto; flex: none;
-  font-family: var(--mono); font-weight: 700; color: #ffd76a;
-  border: 2px solid #c9a227; border-radius: 50%;
-  width: 64px; height: 64px; display: grid; place-items: center;
-  text-align: center; font-size: 0.72rem; line-height: 1.15; padding: 4px;
-  background: rgba(201,162,39,0.08);
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+  color: #ffd76a; border: 1px solid #c9a227; border-radius: 999px;
+  padding: 0.12rem 0.6rem; background: rgba(201,162,39,0.08);
+  white-space: nowrap;
 }
-.steam-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.2rem 0; padding: 0; }
-.steam-badges li {
-  font-family: var(--mono); font-size: 0.78rem; color: #a8d8f0;
-  border: 1px solid #2a4a63; background: rgba(102,192,244,0.08);
-  border-radius: 999px; padding: 0.25rem 0.7rem;
+.steam-strip-games {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem;
+  font-size: 0.92rem;
 }
-.steam-games { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: 0.6rem; }
-.steam-games li {
-  display: flex; justify-content: space-between; gap: 1rem;
-  border-bottom: 1px dashed var(--border); padding-bottom: 0.55rem; color: var(--muted);
+.steam-strip-games strong {
+  color: var(--text); font-family: var(--mono); font-weight: 600;
 }
-.steam-games strong { color: var(--text); font-family: var(--mono); }
-.steam-btn { font-size: 0.9rem; }
+.steam-strip-link {
+  margin-left: auto; font-family: var(--mono); font-size: 0.88rem;
+  color: #66c0f4; white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .steam-strip-link { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam-strip { transition: none; }
+}
 
 /* ---------- Social row ---------- */
 .social-row {

@@ -18,13 +18,14 @@ employers: who I am, what I've shipped, and what I'm looking for
   [UpWatch](https://github.com/razvanwir/UpWatch) and
   [GeoQuiz România](https://github.com/razvanwir/GeoQuiz)
   (multiplayer race + global leaderboard, live at
-  https://razvanwir-geoquiz.netlify.app) and this portfolio itself.
+  https://razvanwir-geoquiz.netlify.app).
   Current versions: NetSweep v1.3.2, LogLens/NetDiag/UpWatch v0.1.1,
   200+ automated tests across projects.
 - **Skills** — Python, Go, JavaScript, networking, Linux and
   support fundamentals.
-- **Gaming** — my [Steam profile](https://steamcommunity.com/id/100deaths)
-  (level 65): Counter-Strike 2, Farming Simulator 25, Assetto Corsa.
+- A compact Steam strip in About links my
+  [Steam profile](https://steamcommunity.com/id/100deaths) (level 65):
+  Counter-Strike 2, Farming Simulator 25, Assetto Corsa.
 - **Contact** — [GitHub](https://github.com/razvanwir),
   [Instagram](https://www.instagram.com/razvanwir),
   [Steam](https://steamcommunity.com/id/100deaths) and
