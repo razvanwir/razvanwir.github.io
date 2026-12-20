@@ -9,6 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0f14'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' fill='%233ddc97' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+  <canvas id="snow" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -23,17 +24,20 @@
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#gaming">Gaming</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a class="nav-cta" href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
       </ul>
     </nav>
+    <div class="xmas-lights" aria-hidden="true"></div>
   </header>
 
   <main id="main">
     <!-- Hero -->
     <section class="hero container" id="top" aria-labelledby="hero-heading">
+      <p class="xmas-ribbon reveal">Christmas Edition</p>
       <p class="hero-eyebrow reveal"><span class="status-dot" aria-hidden="true"></span> Open to remote L1 IT support roles</p>
-      <h1 id="hero-heading" class="reveal">Hi, I'm <span class="accent">Razvan</span>.</h1>
+      <h1 id="hero-heading" class="reveal">Hi, I'm <span class="accent name-wrap">Razvan<svg class="santa-hat" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40 C14 18 30 6 50 8 C42 14 40 20 44 28 L52 40 Z" fill="#c0392b"/><rect x="4" y="38" width="52" height="9" rx="4.5" fill="#f4f6f8"/><circle cx="52" cy="10" r="7" fill="#f4f6f8"/></svg></span>.</h1>
       <p class="hero-role reveal" aria-label="Aspiring L1 IT support specialist">
         <span class="prompt" aria-hidden="true">&gt;</span>
         <span id="typed" aria-hidden="true"></span><span class="cursor" aria-hidden="true"></span>
@@ -49,8 +53,8 @@
         <a class="btn btn-ghost" href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">github.com/razvanwir</a>
       </div>
       <ul class="hero-stats reveal" aria-label="Portfolio highlights">
-        <li><strong>5</strong><span>projects shipped</span></li>
-        <li><strong>99+</strong><span>automated tests</span></li>
+        <li><strong>6</strong><span>projects shipped</span></li>
+        <li><strong>200+</strong><span>automated tests</span></li>
         <li><strong>3</strong><span>languages</span></li>
         <li><strong>100%</strong><span>remote-ready</span></li>
       </ul>
@@ -102,7 +106,7 @@
         <article class="project-card reveal">
           <header>
             <span class="project-icon" aria-hidden="true">◉</span>
-            <span class="project-tests">45 tests</span>
+            <span class="project-tests">v1.3.2 · 45 tests</span>
           </header>
           <h3><a href="https://github.com/razvanwir/NetSweep" target="_blank" rel="noopener noreferrer">NetSweep</a></h3>
           <p>Fast async network scanner: TCP/UDP port scanning, service and version detection, banner grabbing, SSL analysis and DNS enumeration.</p>
@@ -113,7 +117,7 @@
         <article class="project-card reveal">
           <header>
             <span class="project-icon" aria-hidden="true">≣</span>
-            <span class="project-tests">24 tests</span>
+            <span class="project-tests">v0.1.1 · 41 tests</span>
           </header>
           <h3><a href="https://github.com/razvanwir/LogLens" target="_blank" rel="noopener noreferrer">LogLens</a></h3>
           <p>Log analyzer CLI that auto-detects app, syslog and Apache/Nginx formats, groups repeated errors and builds an hourly timeline with HTTP stats.</p>
@@ -124,7 +128,7 @@
         <article class="project-card reveal">
           <header>
             <span class="project-icon" aria-hidden="true">✚</span>
-            <span class="project-tests">30 tests</span>
+            <span class="project-tests">v0.1.1 · 47 tests</span>
           </header>
           <h3><a href="https://github.com/razvanwir/NetDiag" target="_blank" rel="noopener noreferrer">NetDiag</a></h3>
           <p>Network diagnostic CLI built for L1 support: DNS, ping, TCP ports, HTTP redirects and TLS certificate checks, ending in a ticket-ready verdict.</p>
@@ -135,7 +139,7 @@
         <article class="project-card reveal">
           <header>
             <span class="project-icon" aria-hidden="true">♥</span>
-            <span class="project-tests">Go</span>
+            <span class="project-tests">v0.1.1 · 15 tests</span>
           </header>
           <h3><a href="https://github.com/razvanwir/UpWatch" target="_blank" rel="noopener noreferrer">UpWatch</a></h3>
           <p>Concurrent uptime checker for HTTP(S) endpoints and TCP services — status, latency and TLS expiry warnings in one command, with watch mode and JSON output.</p>
@@ -146,14 +150,28 @@
         <article class="project-card project-card--play reveal">
           <header>
             <span class="project-icon" aria-hidden="true">◎</span>
-            <span class="project-tests">Playable</span>
+            <span class="project-tests">Live · multiplayer</span>
           </header>
           <h3><a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">GeoQuiz România</a></h3>
-          <p lang="en">A geography quiz game about Romania — guess counties and cities against the clock. Built to make bacalaureat geography practice feel like a game.</p>
+          <p lang="en">Conquer the real map of Romania, county by county: single-player campaigns, a live multiplayer race with friends, a global leaderboard — and a Christmas edition with snow. Built to make bacalaureat geography practice feel like a game.</p>
           <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Game</li><li>Geography</li></ul>
           <footer>
-            <a href="https://razvanwir.github.io/GeoQuiz/" target="_blank" rel="noopener noreferrer">Play it live ↗</a>
+            <a href="https://razvanwir-geoquiz.netlify.app" target="_blank" rel="noopener noreferrer">Play it live ↗</a>
             <a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          </footer>
+        </article>
+
+        <article class="project-card reveal">
+          <header>
+            <span class="project-icon" aria-hidden="true">⌂</span>
+            <span class="project-tests">This site</span>
+          </header>
+          <h3><a href="https://github.com/razvanwir/razvanwir.github.io" target="_blank" rel="noopener noreferrer">Portfolio</a></h3>
+          <p>This very site: plain HTML, CSS and JavaScript, no frameworks and no trackers — with a seasonal Christmas layer, snow included.</p>
+          <ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <footer>
+            <a href="https://razvanwir.netlify.app" target="_blank" rel="noopener noreferrer">Live ↗</a>
+            <a href="https://github.com/razvanwir/razvanwir.github.io" target="_blank" rel="noopener noreferrer">Source ↗</a>
           </footer>
         </article>
       </div>
@@ -210,9 +228,43 @@
       </p>
     </section>
 
+
+    <!-- Gaming / Steam -->
+    <section class="section container" id="gaming" aria-labelledby="gaming-heading">
+      <h2 id="gaming-heading" class="section-title reveal"><span class="section-index" aria-hidden="true">04.</span> Gaming</h2>
+      <p class="section-lead reveal">Off the clock: sim racing, Counter-Strike and the occasional farm. Cats and cybersecurity included.</p>
+      <article class="steam-card reveal">
+        <div class="steam-head">
+          <svg class="steam-logo" viewBox="0 0 64 64" role="img" aria-label="Steam logo">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="4"/>
+            <circle cx="44" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="4"/>
+            <circle cx="44" cy="20" r="3" fill="currentColor"/>
+            <path d="M12 42 L34 28" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="20" cy="46" r="9" fill="none" stroke="currentColor" stroke-width="4"/>
+            <circle cx="20" cy="46" r="3.5" fill="currentColor"/>
+          </svg>
+          <div>
+            <h3>razvanwir SKINS</h3>
+            <p class="steam-sub">steamcommunity.com/id/100deaths</p>
+          </div>
+          <span class="steam-level" aria-label="Steam level 65">Level 65</span>
+        </div>
+        <ul class="steam-badges" aria-label="Steam highlights">
+          <li>10 years on Steam</li>
+          <li>25.3h played in the last 2 weeks</li>
+        </ul>
+        <ul class="steam-games">
+          <li><span>Counter-Strike 2</span><strong>~1,045h</strong></li>
+          <li><span>Farming Simulator 25</span><strong>942h</strong></li>
+          <li><span>Assetto Corsa</span><strong>447h</strong></li>
+        </ul>
+        <a class="btn btn-ghost steam-btn" href="https://steamcommunity.com/id/100deaths" target="_blank" rel="noopener noreferrer">View Steam profile ↗</a>
+      </article>
+    </section>
+
     <!-- Contact -->
     <section class="section container contact" id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading" class="section-title reveal"><span class="section-index" aria-hidden="true">04.</span> Contact</h2>
+      <h2 id="contact-heading" class="section-title reveal"><span class="section-index" aria-hidden="true">05.</span> Contact</h2>
       <p class="contact-text reveal">
         Looking for a remote L1 IT support hire who already builds the tools
         of the trade? The fastest way to reach me is on GitHub — my code
@@ -221,6 +273,12 @@
       <a class="btn btn-primary btn-large reveal" href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">
         github.com/razvanwir ↗
       </a>
+      <ul class="social-row reveal" aria-label="Social links">
+        <li><a href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.instagram.com/razvanwir" target="_blank" rel="noopener noreferrer">Instagram @razvanwir</a></li>
+        <li><a href="https://steamcommunity.com/id/100deaths" target="_blank" rel="noopener noreferrer">Steam</a></li>
+        <li><a href="https://www.tiktok.com/@razvanwir" target="_blank" rel="noopener noreferrer">TikTok @razvanwir</a></li>
+      </ul>
     </section>
   </main>
 
@@ -228,6 +286,7 @@
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Razvan · Built with plain HTML, CSS &amp; JavaScript — no frameworks, no trackers.</p>
       <p class="footer-ro" lang="ro">Mulțumesc pentru vizită!</p>
+      <button id="xmas-toggle" class="xmas-toggle" type="button" aria-pressed="false">Christmas theme: off</button>
     </div>
   </footer>
 

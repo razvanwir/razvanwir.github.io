@@ -4,7 +4,7 @@ My personal portfolio site — dark, gaming-inspired, but built for
 employers: who I am, what I've shipped, and what I'm looking for
 (a remote L1 IT support role).
 
-**Live:** https://razvanwir.github.io
+**Live:** https://razvanwir.netlify.app
 
 ## What's inside
 
@@ -16,10 +16,21 @@ employers: who I am, what I've shipped, and what I'm looking for
   [LogLens](https://github.com/razvanwir/LogLens),
   [NetDiag](https://github.com/razvanwir/NetDiag),
   [UpWatch](https://github.com/razvanwir/UpWatch) and
-  [GeoQuiz România](https://github.com/razvanwir/GeoQuiz).
+  [GeoQuiz România](https://github.com/razvanwir/GeoQuiz)
+  (multiplayer race + global leaderboard, live at
+  https://razvanwir-geoquiz.netlify.app) and this portfolio itself.
+  Current versions: NetSweep v1.3.2, LogLens/NetDiag/UpWatch v0.1.1,
+  200+ automated tests across projects.
 - **Skills** — Python, Go, JavaScript, networking, Linux and
   support fundamentals.
-- **Contact** — straight to my [GitHub profile](https://github.com/razvanwir).
+- **Gaming** — my [Steam profile](https://steamcommunity.com/id/100deaths)
+  (level 65): Counter-Strike 2, Farming Simulator 25, Assetto Corsa.
+- **Contact** — [GitHub](https://github.com/razvanwir),
+  [Instagram](https://www.instagram.com/razvanwir),
+  [Steam](https://steamcommunity.com/id/100deaths) and
+  [TikTok](https://www.tiktok.com/@razvanwir).
+- **Christmas edition** — snow, string lights and a Santa hat,
+  auto-enabled in December (toggle in the footer).
 
 ## Tech
 

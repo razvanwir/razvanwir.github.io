@@ -454,3 +454,94 @@ body {
   .cursor, .status-dot { animation: none; }
   .btn, .project-card { transition: none; }
 }
+
+/* ---------- Steam / gaming ---------- */
+.steam-card {
+  max-width: 640px;
+  background: linear-gradient(145deg, #16202e, #10161f 60%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+}
+.steam-head { display: flex; align-items: center; gap: 1rem; }
+.steam-logo { width: 52px; height: 52px; color: #66c0f4; flex: none; }
+.steam-head h3 { margin: 0; font-size: 1.35rem; }
+.steam-sub { margin: 0.15rem 0 0; color: var(--muted); font-family: var(--mono); font-size: 0.85rem; }
+.steam-level {
+  margin-left: auto; flex: none;
+  font-family: var(--mono); font-weight: 700; color: #ffd76a;
+  border: 2px solid #c9a227; border-radius: 50%;
+  width: 64px; height: 64px; display: grid; place-items: center;
+  text-align: center; font-size: 0.72rem; line-height: 1.15; padding: 4px;
+  background: rgba(201,162,39,0.08);
+}
+.steam-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.2rem 0; padding: 0; }
+.steam-badges li {
+  font-family: var(--mono); font-size: 0.78rem; color: #a8d8f0;
+  border: 1px solid #2a4a63; background: rgba(102,192,244,0.08);
+  border-radius: 999px; padding: 0.25rem 0.7rem;
+}
+.steam-games { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: 0.6rem; }
+.steam-games li {
+  display: flex; justify-content: space-between; gap: 1rem;
+  border-bottom: 1px dashed var(--border); padding-bottom: 0.55rem; color: var(--muted);
+}
+.steam-games strong { color: var(--text); font-family: var(--mono); }
+.steam-btn { font-size: 0.9rem; }
+
+/* ---------- Social row ---------- */
+.social-row {
+  display: flex; flex-wrap: wrap; gap: 0.7rem;
+  list-style: none; margin: 1.8rem 0 0; padding: 0;
+}
+.social-row a {
+  display: inline-block; color: var(--muted); text-decoration: none;
+  font-family: var(--mono); font-size: 0.88rem;
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 1rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.social-row a:hover { color: var(--accent); border-color: var(--accent-dim); }
+
+/* ---------- Christmas edition ---------- */
+#snow {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 60; display: none;
+}
+body.xmas #snow { display: block; }
+.xmas-ribbon, .xmas-lights, .santa-hat { display: none; }
+body.xmas .xmas-ribbon {
+  display: inline-block; margin: 0 0 1rem;
+  font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #ffe9a8;
+  background: linear-gradient(90deg, #14532d, #1d6b3c);
+  border: 1px solid #c9a227; border-radius: 999px; padding: 0.35rem 1rem;
+}
+body.xmas .xmas-lights {
+  display: block; height: 14px; overflow: hidden; position: relative;
+  background-image:
+    radial-gradient(circle 5px at 12px 7px, #ff5a5a 98%, transparent),
+    radial-gradient(circle 5px at 42px 7px, #ffd76a 98%, transparent),
+    radial-gradient(circle 5px at 72px 7px, #3ddc97 98%, transparent),
+    radial-gradient(circle 5px at 102px 7px, #66c0f4 98%, transparent);
+  background-size: 120px 14px; background-repeat: repeat-x;
+  filter: drop-shadow(0 0 6px rgba(255,215,106,0.55));
+  animation: xmas-twinkle 1.6s ease-in-out infinite alternate;
+}
+@keyframes xmas-twinkle { from { opacity: 0.65; } to { opacity: 1; } }
+.name-wrap { position: relative; display: inline-block; }
+body.xmas .santa-hat {
+  display: block; position: absolute; width: 0.85em; height: auto;
+  top: -0.52em; right: -0.55em; transform: rotate(14deg);
+  pointer-events: none;
+}
+body.xmas .section-title { text-shadow: 0 0 18px rgba(61,220,151,0.18); }
+.xmas-toggle {
+  background: none; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--muted); font-family: var(--mono); font-size: 0.8rem;
+  padding: 0.4rem 0.9rem; cursor: pointer;
+}
+.xmas-toggle:hover { color: var(--accent); border-color: var(--accent-dim); }
+@media (prefers-reduced-motion: reduce) {
+  body.xmas .xmas-lights { animation: none; }
+  #snow { display: none !important; }
+}
