@@ -96,6 +96,18 @@
   try { stored = window.localStorage.getItem("xmas-theme"); } catch (e) {}
   var xmasOn = stored !== null ? stored === "on" : inSeason(new Date());
   var snowAnim = null;
+  /* Original lights: plain coloured dots (CSS colours/glow/twinkle),
+     generated once; only the stagger timing is set here. */
+  var lightsEl = document.querySelector(".xmas-lights");
+  function buildLights() {
+    if (!lightsEl || lightsEl.children.length) return;
+    for (var i = 0; i < 48; i++) {
+      var dot = document.createElement("i");
+      dot.style.setProperty("--tw-dur", (2.8 + (i % 7) * 0.35).toFixed(2) + "s");
+      dot.style.setProperty("--tw-delay", (-(i % 11) * 0.31).toFixed(2) + "s");
+      lightsEl.appendChild(dot);
+    }
+  }
   function startSnow() {
     if (!snowCanvas || reduceMotion || snowAnim) return;
     var ctx = snowCanvas.getContext("2d");
@@ -108,26 +120,33 @@
     }
     resize();
     window.addEventListener("resize", resize);
-    var count = Math.min(90, Math.floor(window.innerWidth / 14));
+    var count = Math.min(42, Math.max(18, Math.floor(window.innerWidth / 34)));
     for (var i = 0; i < count; i++) {
+      var depth = Math.random(); // 0 = far (small, slow, dim), 1 = near
       flakes.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        r: 1 + Math.random() * 2.4,
-        speed: 0.35 + Math.random() * 0.9,
-        drift: Math.random() * Math.PI * 2
+        r: 0.6 + depth * 0.9,
+        speed: 0.18 + depth * 0.45,
+        sway: 6 + Math.random() * 14,
+        phase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.25 + Math.random() * 0.35,
+        alpha: 0.15 + depth * 0.35,
+        t: Math.random() * 100
       });
     }
+    var wind = 0.06;
     function frame() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
       flakes.forEach(function (f) {
+        f.t += 0.016;
         f.y += f.speed;
-        f.drift += 0.008;
-        f.x += Math.sin(f.drift) * 0.4;
+        f.x += wind + Math.cos(f.phase + f.t * f.swaySpeed) * 0.12;
         if (f.y > window.innerHeight + 4) { f.y = -4; f.x = Math.random() * window.innerWidth; }
+        if (f.x > window.innerWidth + 4) f.x = -4;
+        ctx.fillStyle = "rgba(255,255,255," + f.alpha.toFixed(2) + ")";
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.arc(f.x + Math.sin(f.phase + f.t * f.swaySpeed) * f.sway * 0.15, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
       });
       snowAnim = window.requestAnimationFrame(frame);
@@ -150,7 +169,7 @@
       xmasToggle.setAttribute("aria-pressed", String(xmasOn));
       xmasToggle.textContent = "[christmas: " + (xmasOn ? "on" : "off") + "]";
     }
-    if (xmasOn) startSnow(); else stopSnow();
+    if (xmasOn) { buildLights(); startSnow(); } else stopSnow();
   }
   if (xmasToggle) {
     xmasToggle.addEventListener("click", function () {

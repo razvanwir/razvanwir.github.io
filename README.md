@@ -10,7 +10,7 @@ looking for (a remote L1 IT support role).
 
 - **Hero** as a terminal session (`whoami`, `cat status.txt`) next to
   a poster-size name, plus a status strip: Slănic, Prahova · remote
-  L1 target · bacalaureat summer 2027 · 200+ tests.
+  L1 target · bacalaureat summer 2027 · 290+ tests.
 - **01 README.md** — my path into IT support, how I work a ticket,
   a neofetch-style fact block, and the bacalaureat I'm preparing
   for in summer 2027 (Romanian, history, geography).
@@ -21,8 +21,8 @@ looking for (a remote L1 IT support role).
   [GeoQuiz România](https://github.com/razvanwir/GeoQuiz)
   (multiplayer race + global leaderboard, live at
   https://razvanwir-geoquiz.netlify.app).
-  Current versions: NetSweep v1.3.2, LogLens/NetDiag/UpWatch v0.1.1,
-  200+ automated tests across projects.
+  Current versions: NetSweep v1.3.3, LogLens/NetDiag/UpWatch v0.1.2,
+  290+ automated tests across projects.
 - **03 skills.conf** — languages, networking, systems and support
   fundamentals, config-file style.
 - A compact Steam strip links my
@@ -30,8 +30,7 @@ looking for (a remote L1 IT support role).
   Counter-Strike 2, Farming Simulator 25, Assetto Corsa.
 - **04 contact** — [GitHub](https://github.com/razvanwir),
   [Instagram](https://www.instagram.com/razvanwir),
-  [Steam](https://steamcommunity.com/id/100deaths) and
-  [TikTok](https://www.tiktok.com/@razvanwir).
+  [Steam](https://steamcommunity.com/id/100deaths).
 - **Christmas edition** — snow, string lights and a Santa hat,
   auto-enabled in December (toggle in the footer).
 

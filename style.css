@@ -20,15 +20,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 .skip-link:focus{left:0}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:50;display:none}
 body.xmas #snow{display:block}
-.xmas-lights{display:none;height:14px;position:relative;z-index:60;
-  background:
-   radial-gradient(circle 3px at 12px 7px,#e0524d 98%,transparent),
-   radial-gradient(circle 3px at 42px 9px,#e8b64c 98%,transparent),
-   radial-gradient(circle 3px at 72px 7px,#4ade80 98%,transparent),
-   radial-gradient(circle 3px at 102px 9px,#5b8dd9 98%,transparent);
-  background-size:120px 14px;background-repeat:repeat-x;
-  filter:drop-shadow(0 0 5px rgba(232,182,76,.55))}
-body.xmas .xmas-lights{display:block}
+/* Original Christmas lights: a simple strip of coloured glowing dots,
+   now with a gentle staggered twinkle. */
+.xmas-lights{display:none;height:18px;position:relative;z-index:60;
+  pointer-events:none;overflow:hidden;align-items:center;
+  justify-content:space-around;padding:0 6px}
+body.xmas .xmas-lights{display:flex}
+.xmas-lights i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;
+  background:#e0a458;box-shadow:0 0 8px 2px currentColor;color:#e0a458;
+  animation:xmas-twinkle var(--tw-dur,3.6s) ease-in-out var(--tw-delay,0s) infinite}
+.xmas-lights i:nth-child(5n+1){background:#e05a4e;color:#e05a4e}
+.xmas-lights i:nth-child(5n+2){background:#f5c04e;color:#f5c04e}
+.xmas-lights i:nth-child(5n+3){background:#5fbf77;color:#5fbf77}
+.xmas-lights i:nth-child(5n+4){background:#5b8def;color:#5b8def}
+.xmas-lights i:nth-child(5n){background:#e88bb0;color:#e88bb0}
+@keyframes xmas-twinkle{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
 .xmas-tag{display:none;color:var(--amber)}
 body.xmas .xmas-tag{display:inline}
 .santa-hat{display:none;width:.34em;height:auto;vertical-align:top;margin-left:-.06em;transform:rotate(10deg)}
@@ -174,5 +180,6 @@ article.pkg-row:hover h3 a{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .cursor{animation:none}
+  .xmas-lights *{animation:none!important}
   #snow{display:none!important}
 }
