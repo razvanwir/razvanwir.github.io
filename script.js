@@ -31,10 +31,10 @@
      again resumes the replay. Static HTML holds the full session, so
      no-JS and prefers-reduced-motion see it all, with no loop. */
   var roles = [
-    ["netsweep --target lab.example", "22 ssh · 80 http · 443 https · scan done"],
-    ["netdiag example.com --ports 80,443", "dns ok · ping ok · tls ok · verdict: reachable"],
-    ["loglens /var/log/syslog --level error", "errors grouped · hourly timeline · http stats"],
-    ["upwatch --file targets.txt --watch 60s", "3 up · 0 down · tls expiry ok"],
+    ["netsweep --target lab.example", "22/tcp open ssh\n80/tcp open http\n443/tcp open https"],
+    ["netdiag example.com --ports 80,443", "[ok] dns  resolved\n[ok] tls  certificate valid\nverdict: reachable"],
+    ["loglens /var/log/syslog --level error", "3 error groups, hourly timeline\ntop: ConnectionTimeout x14"],
+    ["upwatch --file targets.txt --watch 60s", "[up] example.com  200  84ms\n3 up, 0 down"],
     ["./hire-me --remote --l1", "open to remote L1 IT support roles"]
   ];
 
@@ -64,8 +64,10 @@
       if (phase === "typing") {
         charIndex += 1;
         typedEl.textContent = cmd.slice(0, charIndex);
-        delay = 62;
-        if (charIndex === cmd.length) { phase = "run"; delay = 650; }
+        var ch = cmd[charIndex - 1];
+        delay = 34 + Math.random() * 70 + (ch === " " ? 90 : 0) +
+                (Math.random() < 0.06 ? 260 : 0); // occasional think-pause
+        if (charIndex === cmd.length) { phase = "run"; delay = 420 + Math.random() * 380; }
       } else if (phase === "run") {
         if (rotOutEl) rotOutEl.textContent = roles[roleIndex][1];
         phase = "rest"; delay = 2600;
@@ -97,6 +99,19 @@
         steps[steps.length - 1].outs.push(el);
       }
     });
+
+    // Colour the prompt like bash does (user@host green, path blue)
+    // and keep the window title in sync with the working directory.
+    var termHead = terminal ? terminal.querySelector(".term-head") : null;
+    termBody.querySelectorAll(".prompt").forEach(function (p) {
+      var m = p.textContent.match(/^([^:]+):(.+)(\$)$/);
+      if (m) p.innerHTML = '<span class="prompt-user">' + m[1] +
+        '</span>:<span class="prompt-path">' + m[2] + '</span>$';
+    });
+    function setTitle(cwd) {
+      if (termHead) termHead.lastChild.textContent =
+        " razvan@lab: " + cwd + " — bash";
+    }
 
     var started = false;   // replay loop has begun
     var stopped = false;   // click-skip: parked on the cleared prompt
@@ -185,6 +200,9 @@
         step.textEl.textContent = "";
         step.outs.forEach(function (out) {
           if (out.classList.contains("term-neofetch")) {
+            // Container too: otherwise its flex box (padding/gap)
+            // sits in the session before neofetch runs.
+            out.classList.add("pending");
             out.querySelectorAll(".ascii-line, .neo-row").forEach(function (part) {
               part.classList.add("pending");
             });
@@ -236,37 +254,56 @@
 
     async function typeCommand(step) {
       show(step.line);
+      var pm = step.line.querySelector(".prompt-path");
+      if (pm) setTitle(pm.textContent);
       var cursor = document.createElement("span");
       cursor.className = "term-cursor";
       step.line.appendChild(cursor);
-      await sleep(step.tour ? 30 : 60);
+      // Idle at the prompt a beat before hands hit the keys —
+      // a real session never types the instant the prompt appears.
+      await sleep(step.tour ? 180 + Math.random() * 320
+                            : 420 + Math.random() * 620);
       for (var i = 1; i <= step.text.length && !stopped; i++) {
         step.textEl.textContent = step.text.slice(0, i);
         var ch = step.text[i - 1];
-        await sleep(step.tour
-          ? 16 + Math.random() * 26 + (ch === " " ? 30 : 0)
-          : 42 + Math.random() * 58 + (ch === " " ? 55 : 0));
+        // Bursts on familiar words, slower over spaces, slashes
+        // and flags, with the odd longer think-pause.
+        var base = step.tour ? 20 + Math.random() * 34
+                             : 38 + Math.random() * 64;
+        if (ch === " ") base += step.tour ? 45 : 85;
+        if (ch === "/" || ch === "-") base += 28;
+        if (Math.random() < 0.045) base += 240 + Math.random() * 220;
+        await sleep(base);
       }
       step.textEl.textContent = step.text;
       cursor.remove();
       scrollBottom();
-      await sleep(step.tour ? 110 : 240); // beat before Enter
+      await sleep(160 + Math.random() * 220); // beat before Enter
+      // Execution time: cd/ls/whoami answer instantly, a scan or a
+      // dotnet run takes a moment before the first output line.
+      var execMs = 40;
+      if (/^cd /.test(step.text)) execMs = 30;
+      else if (/netsweep|dotnet|go run/.test(step.text)) execMs = 520 + Math.random() * 420;
+      else if (/npm|python/.test(step.text)) execMs = 300 + Math.random() * 300;
+      else if (/neofetch/.test(step.text)) execMs = 180;
+      await sleep(execMs);
     }
 
     async function revealOut(out) {
       if (out.classList.contains("term-neofetch")) {
+        out.classList.remove("pending"); // box appears with the command
         var lines = out.querySelectorAll(".ascii-line");
         var rows = out.querySelectorAll(".neo-row");
         var n = Math.max(lines.length, rows.length);
         for (var i = 0; i < n && !stopped; i++) {
           if (lines[i]) show(lines[i]);
           if (rows[i]) show(rows[i]);
-          await sleep(78);
+          await sleep(34);
         }
         return;
       }
-      show(out); // plain output and ls print in one go, line by line
-      await sleep(out.classList.contains("ls-out") ? 60 : 72);
+      show(out); // stdout flushes fast, line after line
+      await sleep(26 + Math.random() * 30);
     }
 
     async function runSession() {
@@ -289,7 +326,7 @@
         for (var o = 0; o < step.outs.length && !stopped; o++) {
           await revealOut(step.outs[o]);
         }
-        await sleep(step.tour ? 150 : 330);
+        await sleep(step.tour ? 90 : 200);
       }
     }
 
@@ -302,7 +339,7 @@
         if (stopped) break;
         // Brief rest on the cleared prompt (visible, blinking cursor),
         // then replay from whoami — no long empty pause.
-        await sleep(1100);
+        await sleep(2600);
       }
       loopRunning = false;
       parkAtPrompt();

@@ -54,11 +54,11 @@
         <div class="term-head"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span> razvan@lab: ~ — bash</div>
         <div class="term-body" id="term-body" aria-hidden="true">
           <p class="term-cmd"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">whoami</span></p>
-          <p class="out term-out">razvan — aspiring L1 IT support specialist</p>
+          <p class="out term-out">razvan</p>
           <p class="term-cmd"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">cat status.txt</span></p>
-          <p class="out term-out">location&nbsp;&nbsp;Slănic, Prahova, RO (remote-first)</p>
-          <p class="out term-out">target&nbsp;&nbsp;&nbsp;&nbsp;remote L1 helpdesk / IT support</p>
-          <p class="out term-out">shipped&nbsp;&nbsp;&nbsp;6 projects · py / go / c# / js</p>
+          <p class="out term-out">location: Slănic, Prahova, RO (remote-first)</p>
+          <p class="out term-out">target:&nbsp;&nbsp; remote L1 helpdesk / IT support</p>
+          <p class="out term-out">shipped:&nbsp; 6 projects (py / go / c# / js)</p>
           <p class="term-cmd"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">neofetch</span></p>
           <div class="neofetch term-neofetch term-out">
             <pre class="ascii"><span class="ascii-line">  _____</span><span class="ascii-line"> |  __ \</span><span class="ascii-line"> | |__) |</span><span class="ascii-line"> |  _  /</span><span class="ascii-line"> | | \ \</span><span class="ascii-line"> |_|  \_\</span></pre>
@@ -75,22 +75,34 @@
           <p class="out term-out ls-out"><span class="ls-dir">geoquiz/</span>&nbsp;&nbsp;<span class="ls-dir">loglens/</span>&nbsp;&nbsp;<span class="ls-dir">netdiag/</span>&nbsp;&nbsp;<span class="ls-dir">netsweep/</span>&nbsp;&nbsp;<span class="ls-dir">syssnap/</span>&nbsp;&nbsp;<span class="ls-dir">upwatch/</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">cd projects/geoquiz</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/geoquiz$</span> <span class="cmd-text">npm start</span></p>
-          <p class="out term-out">map ready · leaderboard ok · multiplayer ready</p>
+          <p class="out term-out">&gt; geoquiz@1.4.7 start</p>
+          <p class="out term-out">&gt; node server.js</p>
+          <p class="out term-out">GeoQuiz ready — map, leaderboard, multiplayer</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/geoquiz$</span> <span class="cmd-text">cd ../loglens</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/loglens$</span> <span class="cmd-text">python -m loglens app.log</span></p>
-          <p class="out term-out">errors grouped · hourly timeline · http stats</p>
+          <p class="out term-out">parsed app.log — 3 error groups, hourly timeline</p>
+          <p class="out term-out">top: ConnectionTimeout x14, HTTP 500 x6</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/loglens$</span> <span class="cmd-text">cd ../netdiag</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/netdiag$</span> <span class="cmd-text">python -m netdiag example.com</span></p>
-          <p class="out term-out">dns ok · ping ok · tls ok · verdict: reachable</p>
+          <p class="out term-out">[ok] dns&nbsp;&nbsp;resolved</p>
+          <p class="out term-out">[ok] ping&nbsp;replies received</p>
+          <p class="out term-out">[ok] tls&nbsp;&nbsp;certificate valid</p>
+          <p class="out term-out">verdict: reachable</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/netdiag$</span> <span class="cmd-text">cd ../netsweep</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/netsweep$</span> <span class="cmd-text">python -m netsweep -t lab.example</span></p>
-          <p class="out term-out">22 ssh · 80 http · 443 https · scan done</p>
+          <p class="out term-out">PORT&nbsp;&nbsp;&nbsp;STATE&nbsp;SERVICE</p>
+          <p class="out term-out">22/tcp&nbsp;&nbsp;open&nbsp;&nbsp;ssh</p>
+          <p class="out term-out">80/tcp&nbsp;&nbsp;open&nbsp;&nbsp;http</p>
+          <p class="out term-out">443/tcp&nbsp;open&nbsp;&nbsp;https</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/netsweep$</span> <span class="cmd-text">cd ../syssnap</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/syssnap$</span> <span class="cmd-text">dotnet run</span></p>
-          <p class="out term-out">snapshot.md written · ready to paste in ticket</p>
+          <p class="out term-out">collecting hostname, os, disks, network...</p>
+          <p class="out term-out">snapshot.md written — ready to paste in ticket</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/syssnap$</span> <span class="cmd-text">cd ../upwatch</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/upwatch$</span> <span class="cmd-text">go run . --file targets.txt</span></p>
-          <p class="out term-out">3 up · 0 down · tls expiry ok</p>
+          <p class="out term-out">[up] example.com&nbsp;&nbsp;200&nbsp;&nbsp;84ms</p>
+          <p class="out term-out">[up] lab.example&nbsp;&nbsp;200&nbsp;&nbsp;112ms</p>
+          <p class="out term-out">3 up, 0 down — tls expiry ok</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/upwatch$</span> <span class="cmd-text">cd ~</span></p>
           <p class="term-cmd" data-tour data-clear><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">clear</span></p>
           <p class="term-final"><span class="prompt">razvan@lab:~$</span> <span id="typed"></span><span class="cursor"></span></p>
