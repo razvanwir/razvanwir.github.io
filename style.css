@@ -56,6 +56,8 @@ body.xmas h1{padding-top:.3em}
   padding:.85rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line);
   position:sticky;top:0;background:rgba(10,12,10,.94);z-index:40}
 .brand{font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.brand-cursor{display:inline-block;width:.55em;height:1.05em;margin-left:.35em;
+  background:var(--green);vertical-align:text-bottom;animation:blink 1.06s steps(1) infinite}
 .nav-links{display:flex;gap:1.6rem;list-style:none}
 .nav-links a{color:var(--muted);font-size:.9rem}
 .nav-links a:hover{color:var(--green)}
@@ -228,7 +230,7 @@ article.pkg-row:hover h3 a{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .cursor{animation:none}
+  .cursor,.brand-cursor{animation:none}
   .xmas-lights *{animation:none!important}
   #snow{display:none!important}
 }
