@@ -10,10 +10,8 @@ looking for (a remote L1 IT support role).
 
 - **Hero** as a terminal session (`whoami`, `cat status.txt`, `neofetch`) next to
   a poster-size name, plus a status strip: Slănic, Prahova · remote
-  L1 target · bacalaureat summer 2027.
-- **01 README.md** — my path into IT support, how I work a ticket,
-  and the bacalaureat I'm preparing
-  for in summer 2027 (Romanian, history, geography).
+  L1 target.
+- **01 README.md** — my path into IT support and how I work a ticket.
 - **02 projects** (`ls -la` table, hover to invert) — [NetSweep](https://github.com/razvanwir/NetSweep),
   [LogLens](https://github.com/razvanwir/LogLens),
   [NetDiag](https://github.com/razvanwir/NetDiag),

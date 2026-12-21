@@ -122,7 +122,7 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
 .term-cursor{display:inline-block;width:.55em;height:1.05em;background:var(--green);
   vertical-align:text-bottom;margin-left:1px}
 
-.status-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2)}
+.status-strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2)}
 .status-strip div{padding:.9rem 1rem;border-right:1px solid var(--line)}
 .status-strip div:last-child{border-right:0}
 .status-strip dt{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
