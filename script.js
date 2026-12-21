@@ -4,44 +4,316 @@
 (function () {
   "use strict";
 
+  /* Refresh starts at the top (the inline head script already set
+     manual scroll-restoration before first paint; repeat it here
+     and re-pin on load/pageshow in case restoration raced us).
+     A #section link is left alone. */
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+  }
+  function pinToTop() {
+    if (!window.location.hash) {
+      window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+    }
+  }
+  pinToTop();
+  window.addEventListener("load", pinToTop);
+  window.addEventListener("pageshow", pinToTop);
+
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Typing effect in the hero ---------- */
+  /* ---------- Terminal session on replay ----------
+     whoami -> cat status.txt -> neofetch -> ls projects/, then a tour:
+     cd into each project, run it in its language (npm/python/dotnet/go),
+     cd ~ and clear, like a real session. After clear the fresh prompt
+     rests a few seconds, then the whole session replays in a loop.
+     Click skips to the cleared prompt with rotating commands; click
+     again resumes the replay. Static HTML holds the full session, so
+     no-JS and prefers-reduced-motion see it all, with no loop. */
   var roles = [
-    "netsweep -t 192.168.1.0/24",
-    "netdiag example.com --ports 80,443",
-    "loglens /var/log/syslog --level error",
-    "upwatch --file targets.txt --watch 60s",
-    "./hire-me --remote --l1"
+    ["netsweep --target lab.example", "22 ssh · 80 http · 443 https · scan done"],
+    ["netdiag example.com --ports 80,443", "dns ok · ping ok · tls ok · verdict: reachable"],
+    ["loglens /var/log/syslog --level error", "errors grouped · hourly timeline · http stats"],
+    ["upwatch --file targets.txt --watch 60s", "3 up · 0 down · tls expiry ok"],
+    ["./hire-me --remote --l1", "open to remote L1 IT support roles"]
   ];
 
   var typedEl = document.getElementById("typed");
-  if (typedEl) {
-    if (reduceMotion) {
-      typedEl.textContent = roles[0];
-    } else {
-      var roleIndex = 0;
-      var charIndex = 0;
-      var deleting = false;
+  var rotOutEl = document.getElementById("rot-out");
+  var termBody = document.getElementById("term-body");
+  var terminal = document.getElementById("terminal");
 
-      var tick = function () {
-        var word = roles[roleIndex];
-        charIndex += deleting ? -1 : 1;
-        typedEl.textContent = word.slice(0, charIndex);
-
-        var delay = deleting ? 32 : 68;
-        if (!deleting && charIndex === word.length) {
-          delay = 1900; // pause on the full phrase
-          deleting = true;
-        } else if (deleting && charIndex === 0) {
-          deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          delay = 380;
-        }
-        window.setTimeout(tick, delay);
-      };
-      tick();
+  var rotatingTimer = null;
+  function stopRotating() {
+    if (rotatingTimer !== null) {
+      window.clearTimeout(rotatingTimer);
+      rotatingTimer = null;
     }
+  }
+  function startRotating() {
+    if (!typedEl) return;
+    stopRotating();
+    if (reduceMotion) { typedEl.textContent = roles[0][0]; return; }
+    // Type a command, "run" it (output line appears), rest, then the
+    // next command replaces it — never a command vanishing outputless.
+    var roleIndex = 0, charIndex = 0, phase = "typing";
+    if (rotOutEl) rotOutEl.textContent = "";
+    var tick = function () {
+      var cmd = roles[roleIndex][0];
+      var delay;
+      if (phase === "typing") {
+        charIndex += 1;
+        typedEl.textContent = cmd.slice(0, charIndex);
+        delay = 62;
+        if (charIndex === cmd.length) { phase = "run"; delay = 650; }
+      } else if (phase === "run") {
+        if (rotOutEl) rotOutEl.textContent = roles[roleIndex][1];
+        phase = "rest"; delay = 2600;
+      } else {
+        roleIndex = (roleIndex + 1) % roles.length;
+        charIndex = 0; phase = "typing";
+        typedEl.textContent = "";
+        if (rotOutEl) rotOutEl.textContent = "";
+        delay = 420;
+      }
+      rotatingTimer = window.setTimeout(tick, delay);
+    };
+    tick();
+  }
+
+  if (!termBody || reduceMotion) {
+    startRotating();
+  } else {
+    // Group each command with the output lines that follow it.
+    var steps = [];
+    var finalLine = termBody.querySelector(".term-final");
+    Array.prototype.forEach.call(termBody.children, function (el) {
+      if (el.classList.contains("term-cmd")) {
+        steps.push({ line: el, textEl: el.querySelector(".cmd-text"),
+                     text: el.querySelector(".cmd-text").textContent, outs: [],
+                     tour: el.hasAttribute("data-tour"),
+                     clear: el.hasAttribute("data-clear") });
+      } else if (el.classList.contains("term-out") && steps.length) {
+        steps[steps.length - 1].outs.push(el);
+      }
+    });
+
+    var started = false;   // replay loop has begun
+    var stopped = false;   // click-skip: parked on the cleared prompt
+
+    // Waits out a hidden tab only; a click-skip cuts any wait short.
+    // (Gating on the terminal being in view left it blank for whole
+    // seconds at load whenever it sat below the fold.)
+    function sleep(ms) {
+      return new Promise(function (resolve) {
+        var remaining = ms;
+        var last = Date.now();
+        (function check() {
+          if (stopped) { resolve(); return; }
+          var now = Date.now();
+          if (!document.hidden) remaining -= now - last;
+          last = now;
+          if (remaining <= 1) { resolve(); return; } // 1ms: float residue
+          window.setTimeout(check, Math.min(remaining, 160));
+        })();
+      });
+    }
+    // Auto-scroll lives ONLY inside the terminal, never on the page:
+    // remember the window position around every programmatic scroll
+    // and put it back instantly if the browser moved it (scroll
+    // anchoring / chaining used to drag the page down to the
+    // terminal). And stick-to-bottom only while the reader is at
+    // the bottom — scroll up inside the terminal to read a command
+    // and new lines stop yanking the view away.
+    var pinnedToBottom = true;
+    var expectedScrollTop = null; // our own scrolls fire async events
+    // The reader's own scrolling always wins: remember the last
+    // wheel/touch/key scroll intent so the guard below never
+    // fights a human who is actually moving the page.
+    var lastUserScrollIntent = 0;
+    ["wheel", "touchmove"].forEach(function (type) {
+      window.addEventListener(type, function () {
+        lastUserScrollIntent = Date.now();
+      }, { passive: true });
+    });
+    window.addEventListener("keydown", function (event) {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home",
+           "End", " "].indexOf(event.key) !== -1) {
+        lastUserScrollIntent = Date.now();
+      }
+    });
+    function setTermScroll(top) {
+      var pageX = window.scrollX, pageY = window.scrollY;
+      termBody.scrollTop = top;
+      expectedScrollTop = termBody.scrollTop; // clamped value
+      // Restore synchronously, then again on the next frame:
+      // scroll-anchoring adjustments land after layout, a frame
+      // later, which is how the page kept ending up dragged down
+      // to the terminal on replay despite the sync restore.
+      var restore = function () {
+        if (Date.now() - lastUserScrollIntent < 250) return;
+        if (window.scrollX !== pageX || window.scrollY !== pageY) {
+          window.scrollTo({ left: pageX, top: pageY, behavior: "instant" });
+        }
+      };
+      restore();
+      window.requestAnimationFrame(restore);
+    }
+    termBody.addEventListener("scroll", function () {
+      if (expectedScrollTop !== null &&
+          Math.abs(termBody.scrollTop - expectedScrollTop) <= 1) {
+        expectedScrollTop = null;
+        return;
+      }
+      expectedScrollTop = null;
+      var distance = termBody.scrollHeight - termBody.scrollTop - termBody.clientHeight;
+      pinnedToBottom = distance <= 48;
+    }, { passive: true });
+    function scrollBottom() {
+      if (pinnedToBottom) setTermScroll(termBody.scrollHeight);
+    }
+    function show(el) { el.classList.remove("pending"); scrollBottom(); }
+
+    function resetSession() {
+      stopRotating();
+      if (typedEl) typedEl.textContent = "";
+      if (rotOutEl) rotOutEl.textContent = "";
+      termBody.classList.remove("cleared");
+      termBody.classList.add("booting");
+      steps.forEach(function (step) {
+        step.line.classList.add("pending");
+        step.textEl.textContent = "";
+        step.outs.forEach(function (out) {
+          if (out.classList.contains("term-neofetch")) {
+            out.querySelectorAll(".ascii-line, .neo-row").forEach(function (part) {
+              part.classList.add("pending");
+            });
+          } else {
+            out.classList.add("pending");
+          }
+        });
+      });
+      if (finalLine) finalLine.classList.add("pending");
+      // The first prompt is on screen from the very first frame —
+      // never an empty terminal while the session boots or replays.
+      if (steps.length) steps[0].line.classList.remove("pending");
+      pinnedToBottom = true;
+      setTermScroll(0);
+    }
+
+    // Parked end state after a click-skip: cleared screen, fresh
+    // prompt, rotating commands. Clicking again resumes the replay.
+    function parkAtPrompt() {
+      termBody.classList.remove("booting");
+      termBody.classList.add("cleared");
+      termBody.querySelectorAll(".pending").forEach(function (el) {
+        el.classList.remove("pending");
+      });
+      termBody.querySelectorAll(".term-cursor").forEach(function (el) {
+        el.remove();
+      });
+      steps.forEach(function (step) { step.textEl.textContent = step.text; });
+      if (finalLine) finalLine.classList.remove("pending");
+      pinnedToBottom = true;
+      setTermScroll(0);
+      startRotating();
+    }
+
+    if (terminal) {
+      terminal.title = "Click: skip to prompt / replay";
+      terminal.addEventListener("click", function () {
+        if (!stopped) {
+          stopped = true; // current waits/typing abort, loop parks
+          if (!started) parkAtPrompt();
+        } else {
+          stopped = false;
+          if (started) runLoop();
+          else { stopRotating(); resetSession(); }
+          // Not started yet: the observer starts the loop when seen.
+        }
+      });
+    }
+
+    async function typeCommand(step) {
+      show(step.line);
+      var cursor = document.createElement("span");
+      cursor.className = "term-cursor";
+      step.line.appendChild(cursor);
+      await sleep(step.tour ? 30 : 60);
+      for (var i = 1; i <= step.text.length && !stopped; i++) {
+        step.textEl.textContent = step.text.slice(0, i);
+        var ch = step.text[i - 1];
+        await sleep(step.tour
+          ? 16 + Math.random() * 26 + (ch === " " ? 30 : 0)
+          : 42 + Math.random() * 58 + (ch === " " ? 55 : 0));
+      }
+      step.textEl.textContent = step.text;
+      cursor.remove();
+      scrollBottom();
+      await sleep(step.tour ? 110 : 240); // beat before Enter
+    }
+
+    async function revealOut(out) {
+      if (out.classList.contains("term-neofetch")) {
+        var lines = out.querySelectorAll(".ascii-line");
+        var rows = out.querySelectorAll(".neo-row");
+        var n = Math.max(lines.length, rows.length);
+        for (var i = 0; i < n && !stopped; i++) {
+          if (lines[i]) show(lines[i]);
+          if (rows[i]) show(rows[i]);
+          await sleep(78);
+        }
+        return;
+      }
+      show(out); // plain output and ls print in one go, line by line
+      await sleep(out.classList.contains("ls-out") ? 60 : 72);
+    }
+
+    async function runSession() {
+      resetSession();
+      await sleep(60); // shell settling — prompt already visible
+      for (var s = 0; s < steps.length && !stopped; s++) {
+        var step = steps[s];
+        await typeCommand(step);
+        if (stopped) return;
+        if (step.clear) {
+          // Real clear: screen empties, fresh prompt at the top.
+          await sleep(260);
+          if (stopped) return;
+          termBody.classList.add("cleared");
+          if (finalLine) finalLine.classList.remove("pending");
+          pinnedToBottom = true;
+          setTermScroll(0);
+          await sleep(220);
+        }
+        for (var o = 0; o < step.outs.length && !stopped; o++) {
+          await revealOut(step.outs[o]);
+        }
+        await sleep(step.tour ? 150 : 330);
+      }
+    }
+
+    var loopRunning = false;
+    async function runLoop() {
+      if (loopRunning) return; // a quick skip+resume reuses this loop
+      loopRunning = true;
+      while (!stopped) {
+        await runSession();
+        if (stopped) break;
+        // Brief rest on the cleared prompt (visible, blinking cursor),
+        // then replay from whoami — no long empty pause.
+        await sleep(1100);
+      }
+      loopRunning = false;
+      parkAtPrompt();
+    }
+
+    // Start immediately at load: waiting for the terminal to scroll
+    // into view left it empty for seconds (or until the reader
+    // scrolled). The prompt is already visible from resetSession().
+    resetSession();
+    started = true;
+    runLoop();
   }
 
   /* ---------- Fade-in on scroll ---------- */
