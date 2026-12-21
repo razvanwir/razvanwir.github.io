@@ -110,7 +110,7 @@
     });
     function setTitle(cwd) {
       if (termHead) termHead.lastChild.textContent =
-        " razvan@lab: " + cwd + " — bash";
+        "razvan@lab tty1 · " + cwd;
     }
 
     var started = false;   // replay loop has begun

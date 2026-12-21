@@ -22,7 +22,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 .dim{color:var(--dim)} .accent{color:var(--green)} .amber{color:var(--amber)}
 .prompt{color:var(--text)}
 .prompt-user{color:var(--green);font-weight:700}
-.prompt-path{color:#6ea8fe;font-weight:700}
+.prompt-path{color:var(--amber);font-weight:700}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--green);color:var(--ink);padding:.5rem 1rem;z-index:99}
 .skip-link:focus{left:0}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:50;display:none}
@@ -76,16 +76,16 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
 .btn-solid{background:var(--green);border-color:var(--green);color:var(--ink);font-weight:700}
 .btn-solid:hover{background:transparent;color:var(--green)}
 
-.terminal{border:1px solid var(--line2);background:var(--panel);min-width:0;width:100%;
+.terminal{border:1px solid var(--line2);background:#000;min-width:0;width:100%;
   box-shadow:10px 10px 0 rgba(74,222,128,.08)}
-.term-head{border-bottom:1px solid var(--line);padding:.55rem .9rem;font-size:.8rem;color:var(--muted);
+.term-head{border-bottom:1px solid var(--line);padding:.45rem .9rem;font-size:.8rem;color:var(--dim);background:#000;letter-spacing:.04em;
   display:flex;align-items:center;gap:.7rem}
 .term-dots{display:inline-flex;gap:5px}
 .term-dots i{width:9px;height:9px;background:var(--line2);display:block}
 .term-dots i:first-child{background:var(--red)}
 .term-dots i:nth-child(2){background:var(--amber)}
 .term-dots i:last-child{background:var(--green-dim)}
-.term-body{padding:.85rem .9rem 1rem;font-size:.86rem;line-height:1.55;overflow-y:auto;overflow-x:hidden;white-space:normal;overflow-wrap:anywhere;
+.term-body{padding:.7rem .9rem 1rem;font-size:.84rem;background:#000;color:#e8e6df;line-height:1.55;overflow-y:auto;overflow-x:hidden;white-space:normal;overflow-wrap:anywhere;
   height:min(25rem,62vh);scrollbar-width:thin;scrollbar-color:var(--line2) transparent;scrollbar-gutter:stable;
   /* Terminal scroll stays inside the terminal: no scroll chaining to
      the page, no scroll-anchoring yanking the page toward it, and
@@ -99,12 +99,18 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
 .term-body::-webkit-scrollbar-thumb{background:var(--line2)}
 /* After `clear`: screen empties, only the fresh prompt stays. */
 .term-body.cleared>.term-cmd,.term-body.cleared>.term-out{display:none}
-.term-body .out{color:var(--muted)}
+.term-body .out{color:#d8d5cc}
 .term-neofetch{border:0;background:transparent;padding:.35rem 0 .55rem;
-  display:flex;gap:1.4rem;align-items:flex-start}
-.term-neofetch .ascii{margin:0;padding-top:.15rem;font-size:1rem;line-height:1.3;letter-spacing:0;white-space:pre}
+  display:flex;gap:1.1rem;align-items:flex-start}
+.term-neofetch .ascii{margin:0;padding-top:.1rem;font-size:.62rem;line-height:1.18;color:var(--green);flex:0 0 auto;letter-spacing:0;white-space:pre}
 .term-neofetch dl{flex:1;min-width:0}
-.term-neofetch dl div{padding:.1rem 0;line-height:1.55}
+.term-neofetch dl div{padding:0;line-height:1.5;border:0;font-size:.82rem}
+.term-neofetch dt{color:#5fc8c0;min-width:4.2rem;font-weight:700}
+.term-neofetch dd{color:#e8e6df}
+.term-neofetch .neo-title dt{color:var(--green);min-width:0}
+.neo-colors dd{display:flex;gap:0;margin-top:.35rem}
+.neo-colors i{width:1.15rem;height:.85rem;display:block}
+.neo-colors .c1{background:#232823}.neo-colors .c2{background:#d1604f}.neo-colors .c3{background:#4ade80}.neo-colors .c4{background:#e0a458}.neo-colors .c5{background:#6ea8fe}.neo-colors .c6{background:#c792ea}.neo-colors .c7{background:#5fc8c0}.neo-colors .c8{background:#e8e6df}
 .cursor{display:inline-block;width:.55em;height:1.05em;background:var(--green);
   vertical-align:text-bottom;animation:blink 1.06s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
