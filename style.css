@@ -112,10 +112,13 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
    that empty area and the tour looked like it emptied the screen
    at every project. The term-body height is fixed, so growing
    content inside it never moves the page. */
-.term-body .pending{display:none}
 .term-body p{overflow-wrap:anywhere}
 .term-body .ls-dir{color:var(--green);font-weight:700}
 .term-body .ascii-line{display:block}
+/* Pending must win over .ascii-line's display:block above (equal
+   specificity, later rule wins — that left the ASCII R visible
+   before the neofetch command ever ran). */
+.term-body .pending{display:none}
 .term-cursor{display:inline-block;width:.55em;height:1.05em;background:var(--green);
   vertical-align:text-bottom;margin-left:1px}
 
@@ -156,7 +159,7 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
 .steam-link{color:var(--green)}
 
 .pkg-table{border:1px solid var(--line2)}
-.pkg-row{display:grid;grid-template-columns:9.5rem 4.5rem 3.5rem 3.5rem 1fr 7rem;
+.pkg-row{display:grid;grid-template-columns:9.5rem 4.5rem 3.5rem 1fr 7rem;
   gap:1rem;align-items:baseline;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
 .pkg-row:last-child{border-bottom:0}
 .pkg-head{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);
@@ -205,9 +208,6 @@ article.pkg-row:hover h3 a{text-decoration:underline}
   .pkg-row .pkg-meta:nth-of-type(1){grid-area:meta}
   .pkg-row .pkg-meta:nth-of-type(2){grid-area:meta;margin-left:4.2rem}
   .pkg-row .pkg-meta:nth-of-type(2)::before{content:"· v"}
-  .pkg-row .pkg-meta:nth-of-type(3){grid-area:meta;margin-left:8.4rem}
-  .pkg-row .pkg-meta:nth-of-type(3)::before{content:"· "}
-  .pkg-row .pkg-meta:nth-of-type(3)::after{content:" tests"}
   .nav-toggle{display:block}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
     background:var(--ink);border-bottom:1px solid var(--line2);padding:.5rem clamp(1rem,4vw,3rem) 1rem}

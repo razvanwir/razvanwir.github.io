@@ -43,7 +43,7 @@
         <p class="hero-role">L1 IT support, in training.<br>I build the tools a support desk reaches for.</p>
         <p class="hero-text">I write small command-line tools for network and support work —
           a port scanner, a log analyzer, an uptime checker, a system snapshot tool. Each one ships
-          with tests and documentation.</p>
+          with documentation.</p>
         <p class="hero-actions">
           <a class="btn btn-solid" href="#projects">./view-projects</a>
           <a class="btn" href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">github.com/razvanwir ↗</a>
@@ -75,8 +75,8 @@
           <p class="term-cmd"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">ls projects/</span></p>
           <p class="out term-out ls-out"><span class="ls-dir">geoquiz/</span>&nbsp;&nbsp;<span class="ls-dir">loglens/</span>&nbsp;&nbsp;<span class="ls-dir">netdiag/</span>&nbsp;&nbsp;<span class="ls-dir">netsweep/</span>&nbsp;&nbsp;<span class="ls-dir">syssnap/</span>&nbsp;&nbsp;<span class="ls-dir">upwatch/</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">cd projects/geoquiz</span></p>
-          <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/geoquiz$</span> <span class="cmd-text">npm test</span></p>
-          <p class="out term-out">functional 89/89 · leaderboard 37/37 · ok</p>
+          <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/geoquiz$</span> <span class="cmd-text">npm start</span></p>
+          <p class="out term-out">map ready · leaderboard ok · multiplayer ready</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/geoquiz$</span> <span class="cmd-text">cd ../loglens</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/loglens$</span> <span class="cmd-text">python -m loglens app.log</span></p>
           <p class="out term-out">errors grouped · hourly timeline · http stats</p>
@@ -115,7 +115,7 @@
           <p><span class="md">#</span> About</p>
           <p>I'm preparing for a <strong>remote L1 IT support</strong> role the practical way:
             instead of only reading about networks, I write the tools that diagnose them —
-            and test them properly.</p>
+            and document them properly.</p>
           <p>Right now I'm also preparing for my <strong>bacalaureat</strong> in
             <strong>summer 2027</strong> (humanities track: Romanian, history, geography).
             Building in public keeps me honest — every repository is a small promise kept.</p>
@@ -151,47 +151,47 @@
       <div class="pkg-table" role="table" aria-label="Projects">
         <div class="pkg-row pkg-head" role="row">
           <span role="columnheader">name</span><span role="columnheader">lang</span>
-          <span role="columnheader">ver</span><span role="columnheader">tests</span>
+          <span role="columnheader">ver</span>
           <span role="columnheader">description</span><span role="columnheader">links</span>
         </div>
         <article class="pkg-row" role="row">
           <h3 role="cell"><a href="https://github.com/razvanwir/NetSweep" target="_blank" rel="noopener noreferrer">netsweep/</a></h3>
-          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">1.3.4</span><span class="pkg-meta" role="cell">77</span>
-          <p role="cell">Async network scanner — TCP/UDP ports, service &amp; version detection, banner grabbing, SSL analysis, DNS enumeration.</p>
+          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">1.3.4</span>
+          <p role="cell">Async network scanner — TCP/UDP ports, service &amp; version detection, banner grabbing, SSL analysis, DNS enumeration, port exclusions.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/NetSweep" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell"><a href="https://github.com/razvanwir/NetDiag" target="_blank" rel="noopener noreferrer">netdiag/</a></h3>
-          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">0.1.3</span><span class="pkg-meta" role="cell">82</span>
-          <p role="cell">L1 diagnostic CLI — DNS, ping, TCP, HTTP redirects, TLS expiry, ending in a ticket-ready verdict.</p>
+          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">0.1.3</span>
+          <p role="cell">L1 diagnostic CLI — DNS, ping, TCP, HTTP redirects, TLS expiry, selectable checks, ending in a ticket-ready verdict.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/NetDiag" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell"><a href="https://github.com/razvanwir/LogLens" target="_blank" rel="noopener noreferrer">loglens/</a></h3>
-          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">0.1.3</span><span class="pkg-meta" role="cell">64</span>
-          <p role="cell">Log analyzer — auto-detects app / syslog / Apache-Nginx, groups repeated errors, hourly timeline, HTTP stats.</p>
+          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">0.1.3</span>
+          <p role="cell">Log analyzer — auto-detects app / syslog / Apache-Nginx, grep filtering, groups repeated errors, hourly timeline, HTTP stats.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/LogLens" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell"><a href="https://github.com/razvanwir/UpWatch" target="_blank" rel="noopener noreferrer">upwatch/</a></h3>
-          <span class="pkg-meta" role="cell">go</span><span class="pkg-meta" role="cell">0.1.3</span><span class="pkg-meta" role="cell">29</span>
-          <p role="cell">Concurrent uptime checker — HTTP(S) &amp; TCP status, latency, TLS expiry warnings, watch mode, JSON output.</p>
+          <span class="pkg-meta" role="cell">go</span><span class="pkg-meta" role="cell">0.1.3</span>
+          <p role="cell">Concurrent uptime checker — HTTP(S) &amp; TCP status, latency, retries, TLS expiry warnings, watch mode, JSON output.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/UpWatch" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell"><a href="https://github.com/razvanwir/SysSnap" target="_blank" rel="noopener noreferrer">syssnap/</a></h3>
-          <span class="pkg-meta" role="cell">c#</span><span class="pkg-meta" role="cell">0.1.1</span><span class="pkg-meta" role="cell">93</span>
-          <p role="cell">System snapshot for support tickets — hostname, OS, uptime, disks, network, top processes. Markdown output, ready to paste.</p>
+          <span class="pkg-meta" role="cell">c#</span><span class="pkg-meta" role="cell">0.1.1</span>
+          <p role="cell">System snapshot for support tickets — hostname, OS, uptime, disks, network, optional process list. Markdown output, ready to paste.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/SysSnap" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell"><a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">geoquiz/</a></h3>
-          <span class="pkg-meta" role="cell">js</span><span class="pkg-meta" role="cell">live</span><span class="pkg-meta" role="cell">—</span>
+          <span class="pkg-meta" role="cell">js</span><span class="pkg-meta" role="cell">live</span>
           <p role="cell">GeoQuiz România — conquer the real county map. Multiplayer race, global leaderboard, Christmas edition. Bac geography, gamified.</p>
           <span class="pkg-links" role="cell"><a href="https://razvanwir-geoquiz.pages.dev" target="_blank" rel="noopener noreferrer">play ↗</a> <a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
       </div>
-      <p class="section-note"><span class="dim">#</span> every tool: tested, documented. found a bug? open an issue — I fix fast.</p>
+      <p class="section-note"><span class="dim">#</span> every tool: documented. found a bug? open an issue — I fix fast.</p>
     </section>
 
     <!-- 03 CONFIG -->
@@ -201,7 +201,7 @@
         <div class="config-block">
           <h3>[languages]</h3>
           <ul>
-            <li>python <span class="dim">= asyncio, cli tooling, tests</span></li>
+            <li>python <span class="dim">= asyncio, cli tooling</span></li>
             <li>go <span class="dim">= concurrency, single-binary tools</span></li>
             <li>c# <span class="dim">= .net 8, windows + linux tools</span></li>
             <li>javascript <span class="dim">= vanilla, no-framework web</span></li>
