@@ -4,7 +4,7 @@ My personal portfolio site — a terminal, because that's where I live:
 `razvan@lab:~$`. Who I am, what I've shipped, and what I'm
 looking for (a remote L1 IT support role).
 
-**Live:** https://razvanwir.netlify.app
+**Live:** https://razvanwir.pages.dev
 
 ## What's inside
 
@@ -21,7 +21,7 @@ looking for (a remote L1 IT support role).
   [SysSnap](https://github.com/razvanwir/SysSnap) (C#) and
   [GeoQuiz România](https://github.com/razvanwir/GeoQuiz)
   (multiplayer race + global leaderboard, live at
-  https://razvanwir-geoquiz.netlify.app).
+  https://razvanwir-geoquiz.pages.dev).
   Current versions: NetSweep v1.3.3, LogLens/NetDiag/UpWatch v0.1.2,
   SysSnap v0.1.0, 330+ automated tests across projects.
 - **03 skills.conf** — languages, networking, systems and support
