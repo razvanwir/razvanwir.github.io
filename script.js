@@ -22,6 +22,65 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Brand prompt: glitch-decode ----------
+     razvan@lab:~/portfolio$ resolves out of scrambled glyphs,
+     left to right, on load and again on hover/focus. Every letter
+     lives in a fixed 1ch cell (.brand-ch), so nothing shifts while
+     it scrambles. Reduced motion / no-JS: plain text, untouched. */
+  (function brandGlitch() {
+    var brand = document.querySelector(".brand");
+    if (!brand || reduceMotion) return;
+    var glyphs = "!<>-_\\/[]{}=+*^?#01@$%&";
+    var chars = [];
+    (function wrap(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split("").forEach(function (ch) {
+            var span = document.createElement("span");
+            span.className = "brand-ch";
+            span.setAttribute("aria-hidden", "true");
+            span.textContent = ch;
+            frag.appendChild(span);
+            chars.push({ el: span, final: ch });
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrap(child);
+        }
+      });
+    })(brand);
+    var running = false;
+    function decode() {
+      if (running) return;
+      running = true;
+      var start = null;
+      chars.forEach(function (c, i) {
+        c.settleAt = i * 28 + 320 + Math.random() * 220;
+        c.el.classList.add("glitching");
+      });
+      function frame(now) {
+        if (start === null) start = now;
+        var t = now - start, done = true;
+        chars.forEach(function (c) {
+          if (t >= c.settleAt) {
+            if (c.el.textContent !== c.final) c.el.textContent = c.final;
+            c.el.classList.remove("glitching");
+          } else {
+            done = false;
+            c.el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          }
+        });
+        if (done) { running = false; return; }
+        window.setTimeout(function () { window.requestAnimationFrame(frame); }, 40);
+      }
+      window.requestAnimationFrame(frame);
+    }
+    decode();
+    brand.addEventListener("mouseenter", decode);
+    brand.addEventListener("focus", decode);
+  })();
+
   /* ---------- Terminal session on replay ----------
      whoami -> cat status.txt -> neofetch -> ls projects/, then a tour:
      cd into each project, run it in its language (npm/python/dotnet/go),
