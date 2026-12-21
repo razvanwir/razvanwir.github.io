@@ -24,7 +24,7 @@
 
   /* ---------- Brand prompt: glitch-decode ----------
      razvan@lab:~/portfolio$ resolves out of scrambled glyphs,
-     left to right, on load and again on hover/focus. Every letter
+     left to right, once on load at a medium pace. Every letter
      lives in a fixed 1ch cell (.brand-ch), so nothing shifts while
      it scrambles. Reduced motion / no-JS: plain text, untouched. */
   (function brandGlitch() {
@@ -56,7 +56,7 @@
       running = true;
       var start = null;
       chars.forEach(function (c, i) {
-        c.settleAt = i * 28 + 320 + Math.random() * 220;
+        c.settleAt = i * 45 + 420 + Math.random() * 260;
         c.el.classList.add("glitching");
       });
       function frame(now) {
@@ -72,13 +72,11 @@
           }
         });
         if (done) { running = false; return; }
-        window.setTimeout(function () { window.requestAnimationFrame(frame); }, 40);
+        window.setTimeout(function () { window.requestAnimationFrame(frame); }, 50);
       }
       window.requestAnimationFrame(frame);
     }
     decode();
-    brand.addEventListener("mouseenter", decode);
-    brand.addEventListener("focus", decode);
   })();
 
   /* ---------- Terminal session on replay ----------

@@ -56,7 +56,7 @@ body.xmas h1{padding-top:.3em}
   padding:.85rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line);
   position:sticky;top:0;background:rgba(10,12,10,.94);z-index:40}
 .brand{font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-/* Glitch-decode on load/hover: each letter sits in a fixed 1ch cell,
+/* Glitch-decode once on load: each letter sits in a fixed 1ch cell,
    so scrambling glyphs never move the layout. */
 .brand-ch{display:inline-block;width:1ch;text-align:center}
 .brand-ch.glitching{color:var(--green-dim)}
