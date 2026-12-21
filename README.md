@@ -10,19 +10,20 @@ looking for (a remote L1 IT support role).
 
 - **Hero** as a terminal session (`whoami`, `cat status.txt`) next to
   a poster-size name, plus a status strip: Slănic, Prahova · remote
-  L1 target · bacalaureat summer 2027 · 290+ tests.
+  L1 target · bacalaureat summer 2027 · 330+ tests.
 - **01 README.md** — my path into IT support, how I work a ticket,
   a neofetch-style fact block, and the bacalaureat I'm preparing
   for in summer 2027 (Romanian, history, geography).
 - **02 projects** (`ls -la` table, hover to invert) — [NetSweep](https://github.com/razvanwir/NetSweep),
   [LogLens](https://github.com/razvanwir/LogLens),
   [NetDiag](https://github.com/razvanwir/NetDiag),
-  [UpWatch](https://github.com/razvanwir/UpWatch) and
+  [UpWatch](https://github.com/razvanwir/UpWatch),
+  [SysSnap](https://github.com/razvanwir/SysSnap) (C#) and
   [GeoQuiz România](https://github.com/razvanwir/GeoQuiz)
   (multiplayer race + global leaderboard, live at
   https://razvanwir-geoquiz.netlify.app).
   Current versions: NetSweep v1.3.3, LogLens/NetDiag/UpWatch v0.1.2,
-  290+ automated tests across projects.
+  SysSnap v0.1.0, 330+ automated tests across projects.
 - **03 skills.conf** — languages, networking, systems and support
   fundamentals, config-file style.
 - A compact Steam strip links my

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Razvan — aspiring remote L1 IT support specialist from Slănic, Prahova, Romania. Python, Go and JavaScript tools for networking, diagnostics and troubleshooting.">
+  <meta name="description" content="Razvan — aspiring remote L1 IT support specialist from Slănic, Prahova, Romania. Python, Go, C# and JavaScript tools for networking, diagnostics and troubleshooting.">
   <title>razvan@lab: ~/portfolio</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0c0a'/%3E%3Ctext x='50' y='70' font-size='60' font-family='monospace' fill='%234ade80' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
@@ -35,7 +35,7 @@
         <h1 id="hero-heading">RAZVAN<span class="name-wrap"><svg class="santa-hat" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40 C14 18 30 6 50 8 C42 14 40 20 44 28 L52 40 Z" fill="#b3352c"/><rect x="4" y="38" width="52" height="9" fill="#e8e6df"/><circle cx="52" cy="10" r="7" fill="#e8e6df"/></svg></span><span class="accent">.</span></h1>
         <p class="hero-role">L1 IT support, in training.<br>I build the tools a support desk reaches for.</p>
         <p class="hero-text">I write small command-line tools for network and support work —
-          a port scanner, a log analyzer, an uptime checker. Each one ships
+          a port scanner, a log analyzer, an uptime checker, a system snapshot tool. Each one ships
           with tests and documentation.</p>
         <p class="hero-actions">
           <a class="btn btn-solid" href="#projects">./view-projects</a>
@@ -52,7 +52,7 @@
           <p class="out">location&nbsp;&nbsp;Slănic, Prahova, RO (remote-first)</p>
           <p class="out">target&nbsp;&nbsp;&nbsp;&nbsp;remote L1 helpdesk / IT support</p>
           <p class="out">bac&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;summer 2027 · uman (ro / istorie / geo)</p>
-          <p class="out">shipped&nbsp;&nbsp;&nbsp;5 projects · 290+ tests · py / go / js</p>
+          <p class="out">shipped&nbsp;&nbsp;&nbsp;6 projects · 330+ tests · py / go / c# / js</p>
           <p><span class="prompt">razvan@lab:~$</span> <span id="typed"></span><span class="cursor"></span></p>
         </div>
       </div>
@@ -62,8 +62,8 @@
       <div><dt>location</dt><dd>Slănic, Prahova</dd></div>
       <div><dt>target</dt><dd>remote L1 support</dd></div>
       <div><dt>bacalaureat</dt><dd>summer 2027</dd></div>
-      <div><dt>tests</dt><dd>290+ passing</dd></div>
-      <div><dt>stack</dt><dd>python · go · js</dd></div>
+      <div><dt>tests</dt><dd>330+ passing</dd></div>
+      <div><dt>stack</dt><dd>python · go · c# · js</dd></div>
     </dl>
 
     <!-- 01 README -->
@@ -153,13 +153,19 @@
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/UpWatch" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
+          <h3 role="cell"><a href="https://github.com/razvanwir/SysSnap" target="_blank" rel="noopener noreferrer">syssnap/</a></h3>
+          <span class="pkg-meta" role="cell">c#</span><span class="pkg-meta" role="cell">0.1.0</span><span class="pkg-meta" role="cell">43</span>
+          <p role="cell">System snapshot for support tickets — hostname, OS, uptime, disks, network, top processes. Markdown output, ready to paste.</p>
+          <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/SysSnap" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
+        </article>
+        <article class="pkg-row" role="row">
           <h3 role="cell"><a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">geoquiz/</a></h3>
           <span class="pkg-meta" role="cell">js</span><span class="pkg-meta" role="cell">live</span><span class="pkg-meta" role="cell">—</span>
           <p role="cell">GeoQuiz România — conquer the real county map. Multiplayer race, global leaderboard, Christmas edition. Bac geography, gamified.</p>
           <span class="pkg-links" role="cell"><a href="https://razvanwir-geoquiz.netlify.app" target="_blank" rel="noopener noreferrer">play ↗</a> <a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
       </div>
-      <p class="section-note"><span class="dim">#</span> every tool: stdlib-first, tested, documented. found a bug? open an issue — I fix fast.</p>
+      <p class="section-note"><span class="dim">#</span> every tool: tested, documented. found a bug? open an issue — I fix fast.</p>
     </section>
 
     <!-- 03 CONFIG -->
@@ -171,6 +177,7 @@
           <ul>
             <li>python <span class="dim">= asyncio, cli tooling, tests</span></li>
             <li>go <span class="dim">= concurrency, single-binary tools</span></li>
+            <li>c# <span class="dim">= .net 8, windows + linux tools</span></li>
             <li>javascript <span class="dim">= vanilla, no-framework web</span></li>
             <li>bash <span class="dim">= daily driver</span></li>
           </ul>
