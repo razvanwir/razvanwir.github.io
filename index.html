@@ -58,7 +58,7 @@
           <p class="term-cmd"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">cat status.txt</span></p>
           <p class="out term-out">location: Slănic, Prahova, RO (remote-first)</p>
           <p class="out term-out">target:&nbsp;&nbsp; remote L1 helpdesk / IT support</p>
-          <p class="out term-out">shipped:&nbsp; 6 projects (py / go / c# / js)</p>
+          <p class="out term-out">shipped:&nbsp; 11 projects (py / go / c# / js)</p>
           <p class="term-cmd"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">neofetch</span></p>
           <div class="neofetch term-neofetch term-out">
             <pre class="ascii"><span class="ascii-line">  oooooooooooo   </span><span class="ascii-line">  ooo        ooo </span><span class="ascii-line">  ooo        ooo </span><span class="ascii-line">  ooo        ooo </span><span class="ascii-line">  oooooooooooo   </span><span class="ascii-line">  ooo     ooo    </span><span class="ascii-line">  ooo      ooo   </span><span class="ascii-line">  ooo       ooo  </span><span class="ascii-line">  ooo        ooo </span><span class="ascii-line">  ooo         ooo</span><span class="ascii-line">                 </span><span class="ascii-line">                 </span></pre>
@@ -75,7 +75,7 @@
             </dl>
           </div>
           <p class="term-cmd"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">ls projects/</span></p>
-          <p class="out term-out ls-out"><span class="ls-dir">geoquiz/</span>&nbsp;&nbsp;<span class="ls-dir">loglens/</span>&nbsp;&nbsp;<span class="ls-dir">netdiag/</span>&nbsp;&nbsp;<span class="ls-dir">netsweep/</span>&nbsp;&nbsp;<span class="ls-dir">syssnap/</span>&nbsp;&nbsp;<span class="ls-dir">upwatch/</span></p>
+          <p class="out term-out ls-out"><span class="ls-dir">bootdiff/</span>&nbsp;&nbsp;<span class="ls-dir">geoquiz/</span>&nbsp;&nbsp;<span class="ls-dir">gguffit/</span>&nbsp;&nbsp;<span class="ls-dir">gwflip/</span>&nbsp;&nbsp;<span class="ls-dir">lockoutsrc/</span>&nbsp;&nbsp;<span class="ls-dir">loglens/</span>&nbsp;&nbsp;<span class="ls-dir">netdiag/</span>&nbsp;&nbsp;<span class="ls-dir">netsweep/</span>&nbsp;&nbsp;<span class="ls-dir">pidledger/</span>&nbsp;&nbsp;<span class="ls-dir">syssnap/</span>&nbsp;&nbsp;<span class="ls-dir">upwatch/</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">cd projects/geoquiz</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/geoquiz$</span> <span class="cmd-text">npm start</span></p>
           <p class="out term-out">&gt; geoquiz@1.4.7 start</p>
@@ -194,6 +194,36 @@
           <span class="pkg-meta" role="cell">c#</span><span class="pkg-meta" role="cell">0.1.1</span>
           <p role="cell">System snapshot for support tickets — hostname, OS, uptime, disks, network, optional process list. Markdown output, ready to paste.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/SysSnap" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
+        </article>
+        <article class="pkg-row" role="row">
+          <h3 role="cell"><a href="https://github.com/razvanwir/pidledger" target="_blank" rel="noopener noreferrer">pidledger/</a></h3>
+          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">0.1.0</span>
+          <p role="cell">Process registry for lab malware analysis — who spawned what, PID reuse, parent and image changes, JSONL timeline.</p>
+          <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/pidledger" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
+        </article>
+        <article class="pkg-row" role="row">
+          <h3 role="cell"><a href="https://github.com/razvanwir/bootdiff" target="_blank" rel="noopener noreferrer">bootdiff/</a></h3>
+          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">0.1.0</span>
+          <p role="cell">Autostart snapshot and diff — what new thing runs at boot or login since the last snapshot.</p>
+          <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/bootdiff" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
+        </article>
+        <article class="pkg-row" role="row">
+          <h3 role="cell"><a href="https://github.com/razvanwir/gguffit" target="_blank" rel="noopener noreferrer">gguffit/</a></h3>
+          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">0.1.0</span>
+          <p role="cell">VRAM estimator for GGUF / Ollama models — weights plus KV cache per context, largest context that fits your GPU.</p>
+          <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/gguffit" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
+        </article>
+        <article class="pkg-row" role="row">
+          <h3 role="cell"><a href="https://github.com/razvanwir/lockoutsrc" target="_blank" rel="noopener noreferrer">lockoutsrc/</a></h3>
+          <span class="pkg-meta" role="cell">python</span><span class="pkg-meta" role="cell">0.1.0</span>
+          <p role="cell">Finds the source of AD account lockouts from 4740 / 4625 event exports, grouped by user and machine.</p>
+          <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/lockoutsrc" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
+        </article>
+        <article class="pkg-row" role="row">
+          <h3 role="cell"><a href="https://github.com/razvanwir/gwflip" target="_blank" rel="noopener noreferrer">gwflip/</a></h3>
+          <span class="pkg-meta" role="cell">go</span><span class="pkg-meta" role="cell">0.1.0</span>
+          <p role="cell">Watches the default gateway and logs every route flip with a timestamp — for “the internet keeps dropping”.</p>
+          <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/gwflip" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell"><a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">geoquiz/</a></h3>

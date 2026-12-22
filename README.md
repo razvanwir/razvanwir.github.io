@@ -16,12 +16,17 @@ looking for (a remote L1 IT support role).
   [LogLens](https://github.com/razvanwir/LogLens),
   [NetDiag](https://github.com/razvanwir/NetDiag),
   [UpWatch](https://github.com/razvanwir/UpWatch),
-  [SysSnap](https://github.com/razvanwir/SysSnap) (C#) and
+  [SysSnap](https://github.com/razvanwir/SysSnap) (C#),
+  [pidledger](https://github.com/razvanwir/pidledger),
+  [bootdiff](https://github.com/razvanwir/bootdiff),
+  [gguffit](https://github.com/razvanwir/gguffit),
+  [lockoutsrc](https://github.com/razvanwir/lockoutsrc),
+  [gwflip](https://github.com/razvanwir/gwflip) (Go) and
   [GeoQuiz România](https://github.com/razvanwir/GeoQuiz)
   (multiplayer race + global leaderboard, live at
   https://razvanwir-geoquiz.pages.dev).
   Current versions: NetSweep v1.3.4, LogLens/NetDiag/UpWatch v0.1.3,
-  SysSnap v0.1.1.
+  SysSnap v0.1.1, pidledger/bootdiff/gguffit/lockoutsrc/gwflip v0.1.0.
 - **03 skills.conf** — languages, networking, systems and support
   fundamentals, config-file style.
 - A compact Steam strip links my
