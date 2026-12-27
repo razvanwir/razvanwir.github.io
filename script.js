@@ -80,10 +80,10 @@
   })();
 
   /* ---------- Terminal session on replay ----------
-     whoami -> cat status.txt -> cat greetings.txt (Happy New Year,
-     EN + RO) -> neofetch -> ls projects/, then a tour:
+     whoami -> cat status.txt -> neofetch -> ls projects/, then a tour:
      cd into each project, run it in its language (npm/python/dotnet/go),
-     cd ~ and clear, like a real session. After clear the fresh prompt
+     cd ~, cat greetings.txt (Happy New Year, EN + RO) as the closing
+     message, then clear, like a real session. After clear the fresh prompt
      rests a few seconds, then the whole session replays in a loop.
      Click skips to the cleared prompt with rotating commands; click
      again resumes the replay. Static HTML holds the full session, so
@@ -152,7 +152,8 @@
         steps.push({ line: el, textEl: el.querySelector(".cmd-text"),
                      text: el.querySelector(".cmd-text").textContent, outs: [],
                      tour: el.hasAttribute("data-tour"),
-                     clear: el.hasAttribute("data-clear") });
+                     clear: el.hasAttribute("data-clear"),
+                     dwell: Number(el.getAttribute("data-dwell")) || 0 });
       } else if (el.classList.contains("term-out") && steps.length) {
         steps[steps.length - 1].outs.push(el);
       }
@@ -384,7 +385,9 @@
         for (var o = 0; o < step.outs.length && !stopped; o++) {
           await revealOut(step.outs[o]);
         }
-        await sleep(step.tour ? 90 : 200);
+        // data-dwell: hold a step's output on screen (the closing
+        // greeting) long enough to read before the next command.
+        await sleep(step.dwell || (step.tour ? 90 : 200));
       }
     }
 
