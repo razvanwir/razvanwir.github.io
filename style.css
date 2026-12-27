@@ -142,6 +142,22 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
 .status-strip dt{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
 .status-strip dd{font-weight:700;margin-top:.15rem}
 
+/* Revelion: un singur countdown, same hairline terminal strip, no cards. */
+.revelion{border:1px solid var(--line2);border-top:0;background:#000}
+.revelion-cmd{padding:.7rem 1rem;border-bottom:1px solid var(--line);font-size:.88rem}
+.revelion-cell{padding:1rem;min-width:0}
+.revelion-label{font-size:.82rem;color:var(--muted)}
+.revelion-time{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;font-weight:800;
+  letter-spacing:-.03em;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.revelion-note{font-size:.8rem;color:var(--dim)}
+/* Ultimele 10 secunde: numărătoarea mare, 10 ... 1. */
+.revelion.final .revelion-time{font-size:clamp(4.5rem,14vw,8rem);color:var(--amber);
+  animation:revelion-pulse 1s ease-in-out infinite}
+@keyframes revelion-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* După miezul nopții: interfața trece pe noul an. */
+.revelion.new-year .revelion-time{font-size:clamp(4.5rem,14vw,8rem);color:var(--amber)}
+@media (prefers-reduced-motion:reduce){.revelion.final .revelion-time{animation:none}}
+
 .section{padding:clamp(2.8rem,7vh,4.5rem) 0 0}
 .section-head{font-size:1.05rem;font-weight:700;border-bottom:1px solid var(--line2);
   padding-bottom:.7rem;margin-bottom:2rem}

@@ -447,10 +447,106 @@
     });
   }
 
-  /* ---------- Footer year ---------- */
+  /* ---------- Revelion: un singur countdown ----------
+     One timer only, Europe/Bucharest, three states:
+       countdown -> timp ramas pana la 1 ian 00:00 (trecerea in noul an)
+       final     -> ultimele 10 secunde: numaratoarea mare 10, 9, 8 ... 1
+       new-year  -> de la 00:00 interfata trece pe noul an (ex. 2027):
+                    comanda, eticheta, anul mare si anul din footer.
+     Bucharest is UTC+2 at New Year, so 1 Jan 00:00 EET is
+     31 Dec 22:00 UTC; the instant is right from any visitor timezone.
+     The new-year state holds through 1 Jan, then the countdown
+     rolls over to the next year on its own. */
+  (function revelion() {
+    var section = document.getElementById("revelion");
+    var timeEl = document.getElementById("revelion-countdown");
+    if (!section || !timeEl) return;
+    var cmdEl = document.getElementById("revelion-cmd");
+    var labelEl = document.getElementById("revelion-label");
+    var dateEl = document.getElementById("revelion-date");
+    var footerYearEl = document.getElementById("year");
+    var state = "";
+
+    function bucharestParts(now) {
+      try {
+        var parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Europe/Bucharest",
+          year: "numeric", month: "numeric", day: "numeric"
+        }).formatToParts(new Date(now));
+        var out = {};
+        parts.forEach(function (part) { out[part.type] = Number(part.value); });
+        return out;
+      } catch (e) {
+        var d = new Date(now + 2 * 3600 * 1000); // EET fallback
+        return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+      }
+    }
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function format(ms) {
+      var s = Math.max(0, Math.floor(ms / 1000));
+      var d = Math.floor(s / 86400);
+      return d + "z " + pad(Math.floor(s % 86400 / 3600)) + ":" +
+        pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60);
+    }
+    function setState(next, year) {
+      if (state === next + year) return;
+      state = next + year;
+      section.classList.toggle("final", next === "final");
+      section.classList.toggle("new-year", next === "new-year");
+      if (next === "new-year") {
+        if (cmdEl) cmdEl.textContent = "./revelion --" + year;
+        if (labelEl) labelEl.innerHTML =
+          '<span class="amber">[' + year + ']</span> <span lang="ro">la mulți ani!</span>';
+        if (dateEl) dateEl.textContent =
+          "bine ai venit în " + year + " · Europe/Bucharest";
+        timeEl.setAttribute("aria-label", "Anul nou " + year);
+        if (footerYearEl) footerYearEl.textContent = String(year);
+      } else if (next === "final") {
+        if (labelEl) labelEl.innerHTML =
+          '<span class="amber">[numărătoare]</span> <span lang="ro">trecem în ' + year + '</span>';
+        if (dateEl) dateEl.textContent = "1 ian " + year + ", 00:00 · Europe/Bucharest";
+        timeEl.setAttribute("aria-label", "Numărătoarea până la anul nou " + year);
+      } else {
+        if (cmdEl) cmdEl.textContent = "./revelion --countdown";
+        if (labelEl) labelEl.innerHTML =
+          '<span class="amber">[countdown]</span> <span lang="ro">până la trecerea în ' + year + '</span>';
+        if (dateEl) dateEl.textContent = "1 ian " + year + ", 00:00 · Europe/Bucharest";
+        timeEl.setAttribute("aria-label", "Timp rămas până la trecerea în " + year);
+      }
+    }
+    function tick() {
+      var now = Date.now();
+      var here = bucharestParts(now);
+      if (here.month === 1 && here.day === 1) {
+        setState("new-year", here.year);
+        timeEl.textContent = String(here.year);
+        return;
+      }
+      var year = here.year + 1;
+      var target = Date.UTC(here.year, 11, 31, 22, 0, 0); // 1 Jan 00:00 EET
+      var left = target - now;
+      if (left <= 10000) {
+        setState("final", year);
+        timeEl.textContent = String(Math.max(1, Math.ceil(left / 1000)));
+      } else {
+        setState("countdown", year);
+        timeEl.textContent = format(left);
+      }
+    }
+    tick();
+    window.setInterval(tick, 200);
+  })();
+
+  /* ---------- Footer year (Europe/Bucharest, ca countdown-ul) ---------- */
   var yearEl = document.getElementById("year");
   if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
+    try {
+      yearEl.textContent = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Bucharest", year: "numeric"
+      }).format(new Date());
+    } catch (e) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
   }
   /* ---------- Christmas edition ---------- */
   var xmasToggle = document.getElementById("xmas-toggle");
