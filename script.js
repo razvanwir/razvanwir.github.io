@@ -80,7 +80,8 @@
   })();
 
   /* ---------- Terminal session on replay ----------
-     whoami -> cat status.txt -> neofetch -> ls projects/, then a tour:
+     whoami -> cat status.txt -> cat greetings.txt (Happy New Year,
+     EN + RO) -> neofetch -> ls projects/, then a tour:
      cd into each project, run it in its language (npm/python/dotnet/go),
      cd ~ and clear, like a real session. After clear the fresh prompt
      rests a few seconds, then the whole session replays in a loop.
