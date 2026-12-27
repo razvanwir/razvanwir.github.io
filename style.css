@@ -126,7 +126,8 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
    at every project. The term-body height is fixed, so growing
    content inside it never moves the page. */
 .term-body p{overflow-wrap:anywhere}
-.term-body .ls-dir{color:var(--green);font-weight:700}
+.term-body .ls-out{overflow-wrap:normal}
+.term-body .ls-dir{color:var(--green);font-weight:700;white-space:nowrap}
 .term-body .ascii-line{display:block}
 /* Pending must win over .ascii-line's display:block above (equal
    specificity, later rule wins — that left the ASCII R visible
