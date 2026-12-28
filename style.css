@@ -480,10 +480,7 @@ section[id]{scroll-margin-top:64px}
 .action-github{border-color:var(--green);color:var(--green);font-weight:700}
 .action-game{border-color:var(--amber);color:var(--amber);font-weight:700}
 .action-game:hover{border-color:var(--amber);color:var(--amber);background:var(--panel2)}
-.qa-play{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;margin:1.1rem 0 1.4rem;
   font-family:var(--mono);color:var(--muted);font-size:.92rem}
-.qa-play .action-btn{padding:.72rem 1.1rem;font-size:.98rem}
-@media (max-width:820px){.qa-play .action-btn{flex:1 1 auto;text-align:center}}
 
 /* Breathing room (2026-12-28): same content, less density.
    Wider gaps between sections/panels, comfortable line-height,
@@ -507,7 +504,6 @@ body{line-height:1.72}
 .config{gap:1.2rem;background:none;border:0;margin-top:1.8rem}
 .config-block{border:1px solid var(--line2);padding:1.6rem}
 .config-block li{padding:.45rem 0;line-height:1.65}
-.qa-play{margin:1.4rem 0 1.8rem}
 .qa-proof{margin-top:2.4rem}
 .bug-report{padding:1.6rem}
 .bug-report+.bug-report{margin-top:1.4rem}
