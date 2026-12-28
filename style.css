@@ -137,11 +137,6 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
 .term-cursor{display:inline-block;width:.55em;height:1.05em;background:var(--green);
   vertical-align:text-bottom;margin-left:1px}
 
-.status-strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2)}
-.status-strip div{padding:.9rem 1rem;border-right:1px solid var(--line)}
-.status-strip div:last-child{border-right:0}
-.status-strip dt{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
-.status-strip dd{font-weight:700;margin-top:.15rem}
 
 /* Revelion: un singur countdown, same hairline terminal strip, no cards. */
 .revelion{border:1px solid var(--line2);border-top:0;background:#000}
@@ -228,8 +223,6 @@ article.pkg-row:hover h3 a{text-decoration:underline}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;padding-top:2.6rem}
   .readme{grid-template-columns:1fr}
-  .status-strip{grid-template-columns:repeat(2,1fr)}
-  .status-strip div{border-bottom:1px solid var(--line)}
   .config{grid-template-columns:1fr}
   .pkg-head{display:none}
   .pkg-row{grid-template-columns:1fr auto;grid-template-areas:"name links" "meta meta" "desc desc";row-gap:.35rem}
@@ -301,10 +294,9 @@ body{font-family:var(--sans);font-size:16px}
   border-left:3px solid transparent;white-space:nowrap}
 .side-nav a:hover,.side-links a:hover{color:var(--text)}
 .side-nav a.on{background:#16241a;color:var(--green);border-left-color:var(--green)}
+.side-note{margin-top:1.6rem;padding:.55rem;color:var(--dim);font-size:.76rem;line-height:1.55;border-top:1px dashed var(--line)}
 .side-dot{display:inline-block;width:7px;height:7px;border-radius:50%;
   background:var(--green);margin-right:.55rem;vertical-align:1px}
-.side-status div{display:flex;justify-content:space-between;gap:.6rem;padding:.34rem .55rem}
-.side-status dt{color:var(--dim)} .side-status dd{color:var(--text);text-align:right}
 .content{min-width:0}
 main{max-width:1240px;margin:0;padding:0 clamp(1.2rem,3.5vw,2.6rem)}
 .site-footer{max-width:1240px;margin:4.5rem 0 0;padding-left:clamp(1.2rem,3.5vw,2.6rem);
@@ -344,7 +336,6 @@ body.xmas h1{padding-top:.50em;margin-top:-.30em}
 .track-tag{color:var(--green);font-family:var(--mono);letter-spacing:.16em}
 .track-cmd{color:var(--amber);font-family:var(--mono)}
 
-.status-strip{margin-top:2.2rem;font-family:var(--mono)}
 .revelion{font-family:var(--mono)}
 .section-head{font-family:var(--mono);font-size:1rem}
 .track h3{font-size:1.4rem}
@@ -366,7 +357,7 @@ article.pkg-row:hover p,article.pkg-row:hover .pkg-meta{color:var(--muted)}
   .workbench{display:block}
   .sidebar{position:static;height:auto;overflow:visible;border-right:0;
     border-bottom:1px solid var(--line);padding:.8rem clamp(1rem,4vw,1.6rem)}
-  .side-head,.side-status{display:none}
+  .side-head{display:none}
   .side-nav{display:flex;gap:.3rem;overflow-x:auto;padding-bottom:.2rem}
   .side-nav a{border-left:0;border-bottom:2px solid transparent;padding:.35rem .5rem}
   .side-nav a.on{border-bottom-color:var(--green)}
@@ -379,12 +370,8 @@ article.pkg-row:hover p,article.pkg-row:hover .pkg-meta{color:var(--muted)}
     grid-template-areas:"name links" "meta ver" "desc desc";row-gap:.3rem}
   .pkg-lang{grid-area:meta} .pkg-ver{grid-area:ver;text-align:right}
   .pkg-ver::before{content:"v";color:var(--dim)}
-  .status-strip{grid-template-columns:1fr}
-  .status-strip div{border-right:0}
 }
 /* G fix pass: sidebar status on one line, mobile role spacing */
-.side-status dt,.side-status dd{white-space:nowrap}
-.side-status{font-size:.8rem}
 @media (max-width:820px){.hero-role br{display:inline}}
 section[id]{scroll-margin-top:64px}
 
@@ -452,3 +439,5 @@ section[id]{scroll-margin-top:64px}
     border-top:1px dashed var(--line);margin-top:.45rem}
   .side-links a{white-space:nowrap;padding:.35rem .5rem}
 }
+
+@media (max-width:820px){.side-note{display:none}}
