@@ -1,50 +1,51 @@
-# razvanwir.github.io
+# razvan@lab — portfolio
 
-My personal portfolio site — a terminal, because that's where I live:
-`razvan@lab:~$`. Who I am, what I've shipped, and what I'm
-looking for (a remote L1 IT support role).
+My personal portfolio site, built as a terminal workbench:
+`razvan@lab:~$`. Who I am, what I've shipped, and what I'm looking
+for — my first entry-level role in remote IT support or game
+testing / QA (for games, Bucharest works too).
 
-**Live:** https://razvanwir.pages.dev
+**Live:** https://razvanwir.pages.dev (Cloudflare Pages)
 
 ## What's inside
 
-- **Hero** as a terminal session (`whoami`, `cat status.txt`, `neofetch`) next to
-  a poster-size name, plus a status strip: Slănic, Prahova · remote
-  L1 target.
-- **01 README.md** — my path into IT support and how I work a ticket.
-- **02 projects** (`ls -la` table, hover to invert) — [NetSweep](https://github.com/razvanwir/NetSweep),
-  [LogLens](https://github.com/razvanwir/LogLens),
+- **Hero** — name, what I build, what I'm looking for, CV and
+  contact actions, next to an animated terminal session (`whoami`,
+  `cat status.txt`, `neofetch`, a tour through every project).
+  Based in Slănic, Prahova.
+- **01 what I do** — IT support tools and game testing/design: how
+  I learn, how I work through a problem, how I write a bug report.
+- **02 projects** (`ls -la` table, three highlights first) —
+  [NetSweep](https://github.com/razvanwir/NetSweep) 1.4.0,
   [NetDiag](https://github.com/razvanwir/NetDiag),
-  [UpWatch](https://github.com/razvanwir/UpWatch),
-  [SysSnap](https://github.com/razvanwir/SysSnap) (C#),
+  [LogLens](https://github.com/razvanwir/LogLens),
+  [UpWatch](https://github.com/razvanwir/UpWatch) (Go) and
+  [SysSnap](https://github.com/razvanwir/SysSnap) (C#) 0.2.0,
   [pidledger](https://github.com/razvanwir/pidledger),
   [bootdiff](https://github.com/razvanwir/bootdiff),
   [gguffit](https://github.com/razvanwir/gguffit),
-  [lockoutsrc](https://github.com/razvanwir/lockoutsrc),
-  [gwflip](https://github.com/razvanwir/gwflip) (Go) and
-  [GeoQuiz România](https://github.com/razvanwir/GeoQuiz)
-  (multiplayer race + global leaderboard, live at
-  https://razvanwir-geoquiz.pages.dev).
-  Current versions: NetSweep v1.3.4, LogLens/NetDiag/UpWatch v0.1.3,
-  SysSnap v0.1.1, pidledger/bootdiff/gguffit/lockoutsrc/gwflip v0.1.0.
-- **03 skills.conf** — languages, networking, systems and support
-  fundamentals, config-file style.
-- A compact Steam strip links my
-  [Steam profile](https://steamcommunity.com/id/100deaths) (level 65):
-  Counter-Strike 2, Farming Simulator 25, Assetto Corsa.
-- **04 contact** — [GitHub](https://github.com/razvanwir),
-  [Instagram](https://www.instagram.com/razvanwir),
-  [Steam](https://steamcommunity.com/id/100deaths).
-- **Christmas edition** — snow, string lights and a Santa hat,
-  auto-enabled in December (toggle in the footer).
+  [lockoutsrc](https://github.com/razvanwir/lockoutsrc) and
+  [gwflip](https://github.com/razvanwir/gwflip) (Go) 0.3.0, and
+  [GeoQuiz România](https://github.com/razvanwir/GeoQuiz) 1.6.0 —
+  a web-only browser game, nothing to install; multiplayer race
+  and global leaderboard, live at
+  https://razvanwir-geoquiz.pages.dev.
+- **03 qa-game** — the game I built, test and tune, with a real
+  GeoQuiz bug report: steps, expected vs actual, root cause, fix,
+  retest.
+- **04 contact** — email first:
+  [justrazvan94@gmail.com](mailto:justrazvan94@gmail.com).
+  GitHub and Instagram links live in the hero.
+- **Christmas edition** — snow, string lights, a Santa hat and a
+  New Year countdown in December (toggle in the footer).
 
 ## Tech
 
 Plain HTML, CSS and JavaScript. No frameworks, no build step, no
-external fonts, CDNs or trackers — the whole site works offline and
-loads instantly. Animations use `IntersectionObserver` and respect
-`prefers-reduced-motion`. Fully responsive, semantic HTML, keyboard
-friendly.
+external fonts, CDNs or trackers. Animations respect
+`prefers-reduced-motion`. Fully responsive, semantic HTML,
+keyboard friendly, with `404.html`, security headers (`_headers`),
+Open Graph tags and a public CV at `/cv.pdf`.
 
 ## Run locally
 
@@ -59,9 +60,13 @@ Or just open `index.html` in a browser.
 
 ## Deploy
 
-This repository is named `razvanwir.github.io`, so GitHub Pages
-serves it automatically from the `main` branch. Push to `main` and
-the site updates.
+The live site runs on **Cloudflare Pages** (project `razvanwir`,
+see `wrangler.toml`), not GitHub Pages — the repository name is
+just a leftover. Deploy from this folder with Wrangler:
+
+```bash
+npx wrangler pages deploy . --project-name razvanwir
+```
 
 ## License
 
