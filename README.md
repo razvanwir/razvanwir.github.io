@@ -9,9 +9,10 @@ testing / QA (for games, Bucharest works too).
 
 ## What's inside
 
-- **Hero** — name, what I build, what I'm looking for, CV and
-  contact actions, next to an animated terminal session (`whoami`,
-  `cat status.txt`, `neofetch`, a tour through every project).
+- **Hero** — name, what I build, what I'm looking for, CV /
+  projects / GitHub / GeoQuiz buttons, next to an animated
+  terminal session (`whoami`, `neofetch`, `ls projects/`, a tour
+  through every project).
   Based in Slănic, Prahova.
 - **01 what I do** — IT support tools and game testing/design: how
   I learn, how I work through a problem, how I write a bug report.

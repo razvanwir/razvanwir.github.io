@@ -42,8 +42,6 @@ body.xmas .xmas-lights{display:flex}
 .xmas-lights i:nth-child(5n+4){background:#5b8def;color:#5b8def}
 .xmas-lights i:nth-child(5n){background:#e88bb0;color:#e88bb0}
 @keyframes xmas-twinkle{0%,100%{opacity:.45}50%{opacity:1}}
-.xmas-tag{display:none;color:var(--amber)}
-body.xmas .xmas-tag{display:inline}
 /* Santa hat sits on the final N of RAZVAN, tilted, brim overlapping
    the top of the letter. Sized in em so it scales with the title. */
 .name-n{position:relative;display:inline-block}
@@ -75,10 +73,6 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
 .hero-role{font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.4;margin:1.4rem 0 1rem;font-weight:600}
 .hero-text{color:var(--muted);max-width:34rem}
 .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
-.btn{border:1px solid var(--line2);padding:.7rem 1.2rem;font-size:.92rem;color:var(--text)}
-.btn:hover{border-color:var(--green);color:var(--green)}
-.btn-solid{background:var(--green);border-color:var(--green);color:var(--ink);font-weight:700}
-.btn-solid:hover{background:transparent;color:var(--green)}
 
 .terminal{border:1px solid var(--line2);background:#000;min-width:0;width:100%;
   box-shadow:10px 10px 0 rgba(74,222,128,.08)}
@@ -109,7 +103,7 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
   display:flex;gap:1.1rem;align-items:flex-start}
 .term-neofetch .ascii{margin:0;padding-top:.1rem;font-size:.62rem;line-height:1.18;color:var(--green);flex:0 0 auto;letter-spacing:0;white-space:pre}
 .term-neofetch dl{flex:1;min-width:0}
-.term-neofetch dl div{padding:0;line-height:1.5;border:0;font-size:.82rem}
+.term-neofetch dl div{display:flex;gap:1rem;padding:0;line-height:1.5;border:0;font-size:.82rem}
 .term-neofetch dt{color:#5fc8c0;min-width:4.2rem;font-weight:700}
 .term-neofetch dd{color:#e8e6df}
 .term-neofetch .neo-title dt{color:var(--green);min-width:0}
@@ -159,29 +153,11 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
   padding-bottom:.7rem;margin-bottom:2rem}
 .section-note{color:var(--muted);font-size:.88rem;margin-top:1.2rem}
 
-.readme{display:grid;grid-template-columns:minmax(0,46rem)}
-.readme-text p{margin-bottom:1.1rem;color:var(--muted)}
-.readme-text p:first-child{color:var(--text);font-weight:700}
-.readme-text strong{color:var(--text)}
 .md{color:var(--green)}
 .ticket-steps{list-style:none;margin-top:.4rem}
 .ticket-steps li{padding:.45rem 0;border-bottom:1px dashed var(--line);color:var(--muted)}
 .ticket-steps .dim{margin-right:.8rem}
-.neofetch{border:1px solid var(--line);background:var(--panel);padding:1.2rem;height:fit-content}
-.ascii{color:var(--green);font-size:.8rem;line-height:1.25;margin-bottom:1rem;font-family:var(--mono)}
-.neofetch dl div{display:flex;gap:1rem;padding:.28rem 0;border-bottom:1px dashed var(--line);font-size:.88rem}
-.neofetch dl div:last-child{border-bottom:0}
-.neofetch dt{color:var(--green);min-width:4.6rem}
-.neofetch dd{color:var(--muted)}
 
-.steam-strip{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
-  border:1px solid var(--line);background:var(--panel);padding:.85rem 1.1rem;margin-top:2rem;font-size:.9rem}
-.steam-strip:hover{border-color:var(--line2);color:var(--text)}
-.steam-id{display:flex;align-items:center;gap:.6rem}
-.steam-logo{width:22px;height:22px;color:var(--muted)}
-.steam-level{color:var(--amber)}
-.steam-games{color:var(--muted)}
-.steam-link{color:var(--green)}
 
 .pkg-table{border:1px solid var(--line2)}
 .pkg-row{display:grid;grid-template-columns:9.5rem 4.5rem 3.5rem 1fr 7rem;
@@ -207,10 +183,6 @@ article.pkg-row:hover h3 a{text-decoration:underline}
 
 .contact-lead{font-size:1.05rem;margin-bottom:.8rem}
 .contact-text{color:var(--muted);max-width:36rem;margin-bottom:1.6rem}
-.contact-list{list-style:none;border-top:1px solid var(--line)}
-.contact-list li{display:flex;gap:1.4rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
-.contact-list a{color:var(--green)}
-.contact-list a:hover{text-decoration:underline}
 
 .site-footer{max-width:1180px;margin:4.5rem auto 0;padding:1.4rem clamp(1rem,4vw,3rem) 2.2rem;
   border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
@@ -221,7 +193,6 @@ article.pkg-row:hover h3 a{text-decoration:underline}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;padding-top:2.6rem}
-  .readme{grid-template-columns:1fr}
   .config{grid-template-columns:1fr}
   .pkg-head{display:none}
   .pkg-row{grid-template-columns:1fr auto;grid-template-areas:"name links" "meta meta" "desc desc";row-gap:.35rem}
@@ -236,8 +207,6 @@ article.pkg-row:hover h3 a{text-decoration:underline}
     background:var(--ink);border-bottom:1px solid var(--line2);padding:.5rem clamp(1rem,4vw,3rem) 1rem}
   .nav-links.open{display:flex}
   .nav-links li{padding:.55rem 0;border-bottom:1px dashed var(--line)}
-  .topbar{position:relative}
-  .steam-strip{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -259,8 +228,6 @@ article.pkg-row:hover h3 a{text-decoration:underline}
 .track h3{font-size:1.25rem;margin:.3rem 0 .8rem}
 .track p{color:var(--muted);margin-bottom:1rem}
 .track strong{color:var(--text)}
-.track-link a{color:var(--green)}
-.track-link a:hover{text-decoration:underline}
 .config{margin-top:1.4rem}
 .config-single{grid-template-columns:1fr}
 @media (max-width:860px){.hero-tracks,.tracks{grid-template-columns:1fr}}
@@ -322,7 +289,7 @@ body.xmas h1{padding-top:.50em;margin-top:-.30em}
 .revelion{font-family:var(--mono)}
 .section-head{font-family:var(--mono);font-size:1rem}
 .track h3{font-size:1.4rem}
-.ticket-steps,.track-link,.section-note{font-family:var(--mono)}
+.ticket-steps,.section-note{font-family:var(--mono)}
 .pkg-table{border:0;font-family:var(--mono)}
 .pkg-row{grid-template-columns:10rem 5rem 4rem 1fr 8.5rem;border-bottom:1px solid #1b251b}
 .pkg-head{background:none;border-bottom:1px solid var(--line2)}
@@ -330,7 +297,7 @@ article.pkg-row:hover{background:#131a13;color:var(--text)}
 article.pkg-row:hover a{color:var(--green)}
 article.pkg-row:hover p,article.pkg-row:hover .pkg-meta{color:var(--muted)}
 .config-block h3,.config-block li{font-family:var(--mono)}
-.steam-strip,.contact-lead,.contact-list{font-family:var(--mono)}
+.contact-lead{font-family:var(--mono)}
 
 @media (max-width:1080px){
   .hero-grid{grid-template-columns:1fr}
@@ -348,7 +315,7 @@ article.pkg-row:hover p,article.pkg-row:hover .pkg-meta{color:var(--muted)}
 }
 /* G fix pass: mobile role spacing */
 @media (max-width:820px){.hero-role br{display:inline}}
-section[id]{scroll-margin-top:64px}
+section[id]{scroll-margin-top:76px}
 
 /* ===== Chatty subset: actions, featured, QA proof (2026-12-28) ===== */
 .hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem;font-family:var(--mono)}
@@ -357,8 +324,6 @@ section[id]{scroll-margin-top:64px}
 .action-btn:hover{border-color:var(--green);color:var(--green)}
 .action-primary{background:var(--green);border-color:var(--green);color:#07130a;font-weight:700}
 .action-primary:hover{background:var(--panel2);color:var(--green)}
-.hero-mail{font-family:var(--mono);font-size:.9rem;margin-top:.8rem;color:var(--muted)}
-.hero-mail a{color:var(--green);overflow-wrap:anywhere}
 .featured{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin:1.4rem 0 1.8rem}
 .featured-item{border:1px solid var(--line2);background:var(--panel);padding:1.3rem}
 .featured-item h3{font-size:1.12rem;margin:.35rem 0 .8rem;line-height:1.35}
@@ -375,7 +340,6 @@ section[id]{scroll-margin-top:64px}
 .bug-report dd{color:var(--muted);line-height:1.55}
 .qa-how{margin-top:1rem;display:grid;gap:.7rem;color:var(--muted);line-height:1.6;max-width:62rem}
 .qa-how a{color:var(--green)}
-.contact-list a{overflow-wrap:anywhere}
 @media (max-width:1080px){.featured{grid-template-columns:1fr}}
 @media (max-width:820px){
   .hero-actions .action-btn{flex:1 1 auto;text-align:center}
@@ -405,8 +369,6 @@ section[id]{scroll-margin-top:64px}
 }
 
 /* Contact dedupe: github + geoquiz small in hero, instagram big in contact */
-.contact-mail{font-family:var(--mono);font-size:1.05rem;margin:1rem 0 .4rem}
-.contact-mail a{color:var(--green);overflow-wrap:anywhere}
 .contact-actions{margin-top:.9rem}
 
 /* Contact mare + intrare blândă pe secțiuni (2026-12-28).
@@ -480,7 +442,6 @@ section[id]{scroll-margin-top:64px}
 .action-github{border-color:var(--green);color:var(--green);font-weight:700}
 .action-game{border-color:var(--amber);color:var(--amber);font-weight:700}
 .action-game:hover{border-color:var(--amber);color:var(--amber);background:var(--panel2)}
-  font-family:var(--mono);color:var(--muted);font-size:.92rem}
 
 /* Breathing room (2026-12-28): same content, less density.
    Wider gaps between sections/panels, comfortable line-height,

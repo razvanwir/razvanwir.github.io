@@ -11,9 +11,18 @@
   if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "manual";
   }
+  var userScrolled = false;
+  ["wheel", "touchmove"].forEach(function (type) {
+    window.addEventListener(type, function () { userScrolled = true; },
+      { passive: true, once: true });
+  });
   function pinToTop() {
     if (!window.location.hash) {
-      window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+      // Do not yank the page back up if the reader already
+      // started scrolling before the load event fired.
+      if (!userScrolled) {
+        window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+      }
     } else {
       /* Direct #section link: land on that section (manual scroll
          restoration otherwise left the page at the top). */
@@ -320,7 +329,7 @@
 
     if (terminal) {
       terminal.title = "Click: skip to prompt / replay";
-      terminal.addEventListener("click", function () {
+      var toggleSession = function () {
         if (!stopped) {
           stopped = true; // current waits/typing abort, loop parks
           if (!started) parkAtPrompt();
@@ -329,6 +338,14 @@
           if (started) runLoop();
           else { stopRotating(); resetSession(); }
           // Not started yet: the observer starts the loop when seen.
+        }
+      };
+      terminal.addEventListener("click", toggleSession);
+      // Same skip/replay from the keyboard (terminal is focusable).
+      terminal.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleSession();
         }
       });
     }
