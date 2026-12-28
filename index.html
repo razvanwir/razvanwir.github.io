@@ -40,33 +40,13 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">[menu]</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="#tracks"><span class="dim">01</span> what-i-do</a></li>
-        <li><a href="#l1"><span class="dim">02</span> tools</a></li>
+        <li><a href="#projects"><span class="dim">02</span> projects</a></li>
         <li><a href="#qa-design"><span class="dim">03</span> game</a></li>
         <li><a href="#contact"><span class="dim">04</span> contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <div class="workbench">
-    <aside class="sidebar" aria-label="Workspace">
-      <h2 class="side-head">workspace</h2>
-      <nav class="side-nav" aria-label="Sections">
-        <a href="#top" data-spy="top" class="on"><span class="side-dot" aria-hidden="true"></span>home.txt</a>
-        <a href="#tracks" data-spy="tracks">what-i-do.md</a>
-        <a href="#l1" data-spy="l1">tools/ <span class="dim">10</span></a>
-        <a href="#qa-design" data-spy="qa-design">geoquiz-web/</a>
-        <a href="#contact" data-spy="contact">contact.txt</a>
-      </nav>
-      <h2 class="side-head">links</h2>
-      <nav class="side-links" aria-label="External links">
-        <a href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">github/razvanwir ↗</a>
-        <a href="https://www.instagram.com/razvanwir" target="_blank" rel="noopener noreferrer">@razvanwir ↗</a>
-        <a href="https://razvanwir-geoquiz.pages.dev" target="_blank" rel="noopener noreferrer">geoquiz (web) ↗</a>
-        <a href="cv.pdf" aria-label="View resume, PDF">resume.pdf</a>
-        <a class="side-mail" href="mailto:justrazvan94@gmail.com">justrazvan94@gmail.com</a>
-      </nav>
-    </aside>
-    <div class="content">
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-heading">
@@ -81,8 +61,13 @@
           team that provides onboarding and training.</p>
         <nav class="hero-actions" aria-label="Quick actions">
           <a class="action-btn action-primary" href="cv.pdf" aria-label="View resume, PDF">./view-resume</a>
-          <a class="action-btn" href="#l1">./explore-projects</a>
+          <a class="action-btn" href="#projects">./explore-projects</a>
           <a class="action-btn" href="#contact">./contact</a>
+        </nav>
+        <nav class="profile-links" aria-label="Profile links">
+          <a href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">github/razvanwir ↗</a>
+          <a href="https://www.instagram.com/razvanwir" target="_blank" rel="noopener noreferrer">instagram @razvanwir ↗</a>
+          <a href="https://razvanwir-geoquiz.pages.dev" target="_blank" rel="noopener noreferrer">geoquiz (web) ↗</a>
         </nav>
       </div>
 
@@ -155,7 +140,7 @@
       </div>
       </div>
         <div class="hero-tracks">
-          <a class="hero-track" href="#l1">
+          <a class="hero-track" href="#projects">
             <span class="track-tag">what I do · 1</span>
             <strong>IT support tools</strong>
             <span>I practise by building tools for everyday computer and network problems: checking a connection, reading logs, seeing if a site is up.</span>
@@ -217,17 +202,16 @@
       </div>
     </section>
 
-    <!-- 02 TOOLS -->
-    <section class="section reveal" id="l1" aria-labelledby="l1-heading">
-      <h2 id="l1-heading" class="section-head"><span class="dim">##</span> 02 — tools I built while learning IT support <span class="dim section-cmd">$ ls -la ~/projects/tools</span></h2>
-      <div class="featured" aria-label="Highlighted IT support tools">
+    <!-- 02 PROJECTS -->
+    <section class="section reveal" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section-head"><span class="dim">##</span> 02 — projects <span class="dim section-cmd">$ ls -la ~/projects</span></h2>
+      <div class="featured" aria-label="Highlighted projects">
         <article class="featured-item">
           <p class="track-tag">highlight · netdiag 0.2.0</p>
           <h3>“The internet is down” — which part?</h3>
           <p><span class="dim">problem →</span> a ticket that just says “no connection”.</p>
           <p><span class="dim">what it does →</span> checks DNS, ping, TCP ports, HTTP redirects and TLS expiry, one layer at a time.</p>
           <p><span class="dim">result →</span> a plain verdict you can paste into the ticket or escalate with.</p>
-          <p class="track-link"><a href="https://github.com/razvanwir/NetDiag" target="_blank" rel="noopener noreferrer">repo ↗</a></p>
         </article>
         <article class="featured-item">
           <p class="track-tag">highlight · loglens 0.2.0</p>
@@ -235,7 +219,6 @@
           <p><span class="dim">problem →</span> the same error repeated until the useful signal is buried.</p>
           <p><span class="dim">what it does →</span> detects app / syslog / web logs, groups repeats, filters with grep, shows an hourly timeline.</p>
           <p><span class="dim">result →</span> the top error groups first, instead of scrolling raw logs.</p>
-          <p class="track-link"><a href="https://github.com/razvanwir/LogLens" target="_blank" rel="noopener noreferrer">repo ↗</a></p>
         </article>
         <article class="featured-item">
           <p class="track-tag">highlight · lockoutsrc 0.3.0</p>
@@ -243,10 +226,9 @@
           <p><span class="dim">problem →</span> an AD account locks again and nobody knows from where.</p>
           <p><span class="dim">what it does →</span> reads 4740 / 4625 event exports and groups lockouts by user and source machine.</p>
           <p><span class="dim">result →</span> the likely source, named, instead of guessing.</p>
-          <p class="track-link"><a href="https://github.com/razvanwir/lockoutsrc" target="_blank" rel="noopener noreferrer">repo ↗</a></p>
         </article>
       </div>
-      <div class="pkg-table" role="table" aria-label="Projects">
+      <div class="pkg-table" role="table" aria-label="All 11 projects">
         <div class="pkg-row pkg-head" role="row">
           <span role="columnheader">name</span><span role="columnheader">lang</span>
           <span role="columnheader">ver</span>
@@ -312,6 +294,12 @@
           <p role="cell">Watches the default gateway and logs every route flip with a timestamp — for “the internet keeps dropping”.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/gwflip" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
+        <article class="pkg-row" role="row">
+          <h3 role="cell">geoquiz/</h3>
+          <span class="pkg-meta pkg-lang" role="cell">js</span><span class="pkg-meta pkg-ver" role="cell">1.6.0</span>
+          <p role="cell">GeoQuiz România — my own game, built while learning: the real map of Romania, difficulty levels, 50/50 help, multiplayer race, global leaderboard. I test it, fix bugs and tune it.</p>
+          <span class="pkg-links" role="cell"><a href="https://razvanwir-geoquiz.pages.dev" target="_blank" rel="noopener noreferrer">play in browser ↗</a> <a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
+        </article>
       </div>
       <p class="section-note"><span class="dim">#</span> personal projects, documented. found a bug? open an issue — fixing it is how I learn.</p>
       <div class="config config-single">
@@ -331,19 +319,6 @@
     <!-- 03 GAME -->
     <section class="section reveal" id="qa-design" aria-labelledby="qa-heading">
       <h2 id="qa-heading" class="section-head"><span class="dim">##</span> 03 — the game I built, test and tune <span class="dim section-cmd">$ ls -la ~/projects/games</span></h2>
-      <div class="pkg-table" role="table" aria-label="Game projects">
-        <div class="pkg-row pkg-head" role="row">
-          <span role="columnheader">name</span><span role="columnheader">lang</span>
-          <span role="columnheader">ver</span>
-          <span role="columnheader">description</span><span role="columnheader">links</span>
-        </div>
-        <article class="pkg-row" role="row">
-          <h3 role="cell">geoquiz/</h3>
-          <span class="pkg-meta pkg-lang" role="cell">js</span><span class="pkg-meta pkg-ver" role="cell">1.6.0</span>
-          <p role="cell">GeoQuiz România — my own game, built while learning: the real map of Romania, difficulty levels, 50/50 help, multiplayer race, global leaderboard. I test it, fix bugs and tune it.</p>
-          <span class="pkg-links" role="cell"><a href="https://razvanwir-geoquiz.pages.dev" target="_blank" rel="noopener noreferrer">play in browser ↗</a> <a href="https://github.com/razvanwir/GeoQuiz" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
-        </article>
-      </div>
       <div class="config">
         <div class="config-block">
           <h3>[game testing — what I practise]</h3>
@@ -382,8 +357,7 @@
             Regression checks after every fix, so old bugs stay dead.</p>
           <p><span class="dim">geoquiz highlight →</span> problem: practise testing and design on something real.
             What it is: a geography game with the real county map, difficulties, 50/50,
-            multiplayer and a leaderboard. Result: a live game I play, break, fix and tune —
-            <a href="https://razvanwir-geoquiz.pages.dev" target="_blank" rel="noopener noreferrer">play in browser ↗</a></p>
+            multiplayer and a leaderboard. Result: a live game I play, break, fix and tune.</p>
         </div>
       </div>
       <a class="steam-strip" href="https://steamcommunity.com/id/100deaths" target="_blank" rel="noopener noreferrer" aria-label="Steam profile: razvanwir SKINS, level 65">
@@ -400,7 +374,7 @@
         <p class="contact-lead"><span class="prompt">razvan@lab:~$</span> ./looking-for --first-role --onboarding</p>
         <p class="contact-big"><a href="mailto:justrazvan94@gmail.com">justrazvan94@gmail.com</a></p>
         <p class="contact-text">The fastest way to reach me is email — I read everything and reply plainly.
-          First entry-level role in remote IT support or game testing / QA; for games, Bucharest works too.</p>
+          Remote works best; for game roles, Bucharest works too.</p>
         <nav class="hero-actions contact-actions" aria-label="Contact actions">
           <a class="action-btn action-primary" href="mailto:justrazvan94@gmail.com">./send-email</a>
         </nav>
@@ -412,8 +386,6 @@
     <p>© <span id="year">2026</span> razvan · plain html/css/js · no frameworks · no trackers · <span lang="ro">mulțumesc pentru vizită</span></p>
     <button id="xmas-toggle" class="xmas-toggle" type="button" aria-pressed="false">[christmas: off]</button>
   </footer>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>

@@ -455,19 +455,15 @@
     revealEls.forEach(function (el) { observer.observe(el); });
   }
 
-/* ---------- Workbench scrollspy ----------
-     Sidebar file list + top nav follow the section on screen. */
+/* ---------- Top nav scrollspy ----------
+     Top navigation follows the section on screen. */
   (function scrollspy() {
-    var links = document.querySelectorAll("[data-spy]");
-    if (!links.length || !("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window)) return;
     var navByHash = {};
     document.querySelectorAll(".nav-links a[href^='#']").forEach(function (a) {
       navByHash[a.getAttribute("href").slice(1)] = a;
     });
     function activate(id) {
-      links.forEach(function (a) {
-        a.classList.toggle("on", a.getAttribute("data-spy") === id);
-      });
       Object.keys(navByHash).forEach(function (key) {
         navByHash[key].classList.toggle("on", key === id);
       });
@@ -475,12 +471,12 @@
     var seen = {};
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-      var order = ["top", "tracks", "l1", "qa-design", "contact"];
+      var order = ["top", "tracks", "projects", "qa-design", "contact"];
       for (var i = order.length - 1; i >= 0; i--) {
         if (seen[order[i]]) { activate(order[i]); return; }
       }
     }, { rootMargin: "-30% 0px -55% 0px" });
-    ["top", "tracks", "l1", "qa-design", "contact"].forEach(function (id) {
+    ["top", "tracks", "projects", "qa-design", "contact"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) spy.observe(el);
     });
