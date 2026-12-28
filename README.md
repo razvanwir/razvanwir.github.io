@@ -15,7 +15,7 @@ testing / QA (for games, Bucharest works too).
   Based in Slănic, Prahova.
 - **01 what I do** — IT support tools and game testing/design: how
   I learn, how I work through a problem, how I write a bug report.
-- **02 projects** (`ls -la` table, three highlights first) —
+- **02 projects** (three highlights first, then the full table) —
   [NetSweep](https://github.com/razvanwir/NetSweep) 1.4.1,
   [NetDiag](https://github.com/razvanwir/NetDiag),
   [LogLens](https://github.com/razvanwir/LogLens),
@@ -35,7 +35,7 @@ testing / QA (for games, Bucharest works too).
   bootdiff): steps, expected vs actual, root cause, fix, retest.
 - **04 contact** — email first:
   [justrazvan94@gmail.com](mailto:justrazvan94@gmail.com).
-  GitHub and Instagram links live in the hero.
+  GitHub and the GeoQuiz play link are buttons in the hero; Instagram is in the contact panel.
 - **Christmas edition** — snow, string lights, a Santa hat and a
   New Year countdown in December (toggle in the footer).
 
