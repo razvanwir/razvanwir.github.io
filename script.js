@@ -89,13 +89,19 @@
      again resumes the replay. Static HTML holds the full session, so
      no-JS and prefers-reduced-motion see it all, with no loop. */
   var roles = [
-    ["netsweep --target lab.example", "22/tcp open ssh\n80/tcp open http\n443/tcp open https"],
-    ["netdiag example.com --ports 80,443", "[ok] dns  resolved\n[ok] tls  certificate valid\nverdict: reachable"],
-    ["loglens /var/log/syslog --level error", "3 error groups, hourly timeline\ntop: ConnectionTimeout x14"],
-    ["upwatch --file targets.txt --watch 60s", "[up] example.com  200  84ms\n3 up, 0 down"],
-    ["./playtest geoquiz --report-bugs", "reproduce - steps - expected vs actual\nbug report ready"],
-    ["./looking-for --first-role --onboarding", "remote IT support, or game testing / QA"],
-    ["./what-i-do", "IT tools + my own game, learning in public"]
+    ["netsweep -t lab.example", "netsweep 1.4.0 py — ports, services, TLS\n22 ssh · 80 http · 443 https"],
+    ["netdiag example.com --only dns,tls", "netdiag 0.2.0 py — which layer is down?\n[ok] dns · [ok] tls · verdict: reachable"],
+    ["loglens app.log --grep error", "loglens 0.2.0 py — errors grouped, not buried\ntop: ConnectionTimeout x14"],
+    ["lockoutsrc events.xml --quiet", "lockoutsrc 0.3.0 py — AD lockout source\nuser + machine, named"],
+    ["upwatch --file targets.txt --watch 60s", "upwatch 0.2.0 go — uptime + TLS expiry\n[up] example.com 200 84ms"],
+    ["syssnap --quiet", "syssnap 0.2.0 c# — ticket snapshot\nsnapshot.md, paste-ready"],
+    ["pidledger report timeline.jsonl", "pidledger 0.3.0 py — who spawned what"],
+    ["bootdiff diff --quiet", "bootdiff 0.3.0 py — new autostart found"],
+    ["gguffit model.gguf --reserve-gb 1", "gguffit 0.3.0 py — VRAM + KV cache fit"],
+    ["gwflip report --quiet", "gwflip 0.3.0 go — gateway flips logged"],
+    ["./playtest geoquiz --report-bugs", "geoquiz 1.6.0 web-only — reproduce, steps,\nexpected vs actual, retest the fix"],
+    ["./view-resume", "cv.pdf — first entry-level role,\nIT support or game testing / QA"],
+    ["./looking-for --first-role --onboarding", "remote IT support, or game testing / QA\nmail: justrazvan94@gmail.com"]
   ];
 
   var typedEl = document.getElementById("typed");
