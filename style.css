@@ -438,10 +438,7 @@ section[id]{scroll-margin-top:76px}
 
 /* GitHub + game proof row: findable in the first seconds,
    same button language as the main actions, not small links. */
-.hero-proof{margin-top:.6rem}
 .action-github{border-color:var(--green);color:var(--green);font-weight:700}
-.action-game{border-color:var(--amber);color:var(--amber);font-weight:700}
-.action-game:hover{border-color:var(--amber);color:var(--amber);background:var(--panel2)}
 
 /* Breathing room (2026-12-28): same content, less density.
    Wider gaps between sections/panels, comfortable line-height,
@@ -451,7 +448,6 @@ body{line-height:1.72}
 .hero-role{margin:1.6rem 0 1.3rem}
 .looking{padding:1.25rem 1.4rem;line-height:1.7}
 .hero-actions{gap:.75rem;margin-top:1.5rem}
-.hero-proof{margin-top:.75rem}
 .hero-tracks{gap:1.6rem;margin-top:2.8rem}
 .hero-track{padding:1.8rem}
 .hero-track p{line-height:1.7}
@@ -477,3 +473,5 @@ body{line-height:1.72}
   .hero-track,.featured-item,.config-block,.bug-report{padding:1.3rem}
   .pkg-row{padding:1rem .2rem;row-gap:.5rem}
 }
+
+.hero-track-game .track-cmd{color:var(--amber);font-weight:700}
