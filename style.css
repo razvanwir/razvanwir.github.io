@@ -320,8 +320,8 @@ h1{font-size:clamp(3.4rem,6.2vw,5.6rem);letter-spacing:-.02em;color:#f2f5f0}
    over the letter with a slight natural tilt. The extra headroom
    keeps the pompom clear of the kicker above. */
 body.xmas h1{padding-top:.50em;margin-top:-.30em}
-.santa-hat{width:.82em;top:-.37em;left:53%;
-  transform:translateX(-50%) rotate(7deg);transform-origin:50% 85%}
+.santa-hat{width:.82em;top:-.37em;left:62%;
+  transform:translateX(-50%) rotate(12deg);transform-origin:50% 85%}
 .hero-role{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.28;font-weight:700;margin:1.3rem 0 1.1rem}
 .hero-text{max-width:36rem}
 .looking{border:1px solid #35543a;background:var(--panel2);padding:1.05rem 1.2rem;
