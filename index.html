@@ -12,8 +12,20 @@
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     if (!location.hash) window.scrollTo(0, 0);
   </script>
+  <link rel="canonical" href="https://razvanwir.pages.dev/">
+  <meta name="theme-color" content="#0a0d0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="razvan@lab">
+  <meta property="og:title" content="Razvan — IT support tools & game testing">
+  <meta property="og:description" content="I build small IT tools and a game while I learn IT support and game testing. First entry-level role, learning in public through personal projects.">
+  <meta property="og:url" content="https://razvanwir.pages.dev/">
+  <meta property="og:image" content="https://razvanwir.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Razvan — IT support tools & game testing">
+  <meta name="twitter:description" content="Small IT tools, GeoQuiz in the browser, and a first entry-level role in IT support or game testing / QA.">
+  <meta name="twitter:image" content="https://razvanwir.pages.dev/og.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0c0a'/%3E%3Ctext x='50' y='70' font-size='60' font-family='monospace' fill='%234ade80' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -56,6 +68,8 @@
         <a href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">github/razvanwir ↗</a>
         <a href="https://www.instagram.com/razvanwir" target="_blank" rel="noopener noreferrer">@razvanwir ↗</a>
         <a href="https://razvanwir-geoquiz.pages.dev" target="_blank" rel="noopener noreferrer">geoquiz (web) ↗</a>
+        <a href="cv.pdf" aria-label="View resume, PDF">resume.pdf</a>
+        <a class="side-mail" href="mailto:justrazvan94@gmail.com">justrazvan94@gmail.com</a>
       </nav>
     </aside>
     <div class="content">
@@ -71,6 +85,12 @@
           IT support or game testing / QA (for games, Bucharest works too). I am learning
           in public through personal projects from 2026, and I would be a good fit for a
           team that provides onboarding and training.</p>
+        <nav class="hero-actions" aria-label="Quick actions">
+          <a class="action-btn action-primary" href="cv.pdf" aria-label="View resume, PDF">./view-resume</a>
+          <a class="action-btn" href="#l1">./explore-projects</a>
+          <a class="action-btn" href="#contact">./contact</a>
+        </nav>
+        <p class="hero-mail"><span class="dim">mail:</span> <a href="mailto:justrazvan94@gmail.com">justrazvan94@gmail.com</a></p>
       </div>
 
       <div class="terminal" id="terminal" role="img" aria-label="Terminal session: whoami, cat status.txt, neofetch, ls projects, then a tour through each project running it in its own language, ending back home with cat greetings.txt, a Happy New Year message in English and Romanian, then clear, replaying in a loop; click to skip or resume">
@@ -217,6 +237,32 @@
     <!-- 02 TOOLS -->
     <section class="section" id="l1" aria-labelledby="l1-heading">
       <h2 id="l1-heading" class="section-head"><span class="dim">##</span> 02 — tools I built while learning IT support <span class="dim section-cmd">$ ls -la ~/projects/tools</span></h2>
+      <div class="featured" aria-label="Highlighted IT support tools">
+        <article class="featured-item">
+          <p class="track-tag">highlight · netdiag 0.2.0</p>
+          <h3>“The internet is down” — which part?</h3>
+          <p><span class="dim">problem →</span> a ticket that just says “no connection”.</p>
+          <p><span class="dim">what it does →</span> checks DNS, ping, TCP ports, HTTP redirects and TLS expiry, one layer at a time.</p>
+          <p><span class="dim">result →</span> a plain verdict you can paste into the ticket or escalate with.</p>
+          <p class="track-link"><a href="https://github.com/razvanwir/NetDiag" target="_blank" rel="noopener noreferrer">repo ↗</a></p>
+        </article>
+        <article class="featured-item">
+          <p class="track-tag">highlight · loglens 0.2.0</p>
+          <h3>Thousands of log lines, three real errors</h3>
+          <p><span class="dim">problem →</span> the same error repeated until the useful signal is buried.</p>
+          <p><span class="dim">what it does →</span> detects app / syslog / web logs, groups repeats, filters with grep, shows an hourly timeline.</p>
+          <p><span class="dim">result →</span> the top error groups first, instead of scrolling raw logs.</p>
+          <p class="track-link"><a href="https://github.com/razvanwir/LogLens" target="_blank" rel="noopener noreferrer">repo ↗</a></p>
+        </article>
+        <article class="featured-item">
+          <p class="track-tag">highlight · lockoutsrc 0.3.0</p>
+          <h3>Who keeps locking this account?</h3>
+          <p><span class="dim">problem →</span> an AD account locks again and nobody knows from where.</p>
+          <p><span class="dim">what it does →</span> reads 4740 / 4625 event exports and groups lockouts by user and source machine.</p>
+          <p><span class="dim">result →</span> the likely source, named, instead of guessing.</p>
+          <p class="track-link"><a href="https://github.com/razvanwir/lockoutsrc" target="_blank" rel="noopener noreferrer">repo ↗</a></p>
+        </article>
+      </div>
       <div class="pkg-table" role="table" aria-label="Projects">
         <div class="pkg-row pkg-head" role="row">
           <span role="columnheader">name</span><span role="columnheader">lang</span>
@@ -335,6 +381,30 @@
           </ul>
         </div>
       </div>
+      <div class="qa-proof">
+        <h3><span class="dim">##</span> a real bug report, from this game</h3>
+        <article class="bug-report" aria-label="Example bug report from GeoQuiz">
+          <p class="bug-head"><span class="amber">[bug]</span> geoquiz — feedback map highlights the wrong county
+            <span class="dim">severity: medium · area: map feedback · status: fixed + regression tests</span></p>
+          <dl>
+            <div><dt>steps</dt><dd>start a round, answer a county question, read the mini-map in the feedback</dd></div>
+            <div><dt>expected</dt><dd>only the county from the question is highlighted</dd></div>
+            <div><dt>actual</dt><dd>sometimes a second county stayed lit — the decorative pulse from the start map (it drifted toward Dolj / Craiova) was inherited by the feedback mini-map</dd></div>
+            <div><dt>root cause</dt><dd>the mini-map is a clone of the live map, pulse class included</dd></div>
+            <div><dt>fix</dt><dd>clear all map highlights before every feedback, plus a CSS guard so the pulse can never show in the mini-map</dd></div>
+            <div><dt>retest</dt><dd>regression tests for the exact case — pulsing Dolj + a question about Iași highlights only Iași; questions without a county clear the map</dd></div>
+          </dl>
+        </article>
+        <div class="qa-how">
+          <p><span class="dim">how I test:</span> reproduce first, then write steps / expected / actual / severity,
+            isolate when it happens and when it does not, retest the fix and run regression checks
+            so old bugs stay dead. Compatibility: desktop and mobile browsers, keyboard and touch.</p>
+          <p><span class="dim">geoquiz highlight →</span> problem: practise testing and design on something real.
+            What it is: a web-only geography game with the real county map, difficulties, 50/50,
+            multiplayer and a leaderboard. Result: a live game I play, break, fix and tune in public —
+            <a href="https://razvanwir-geoquiz.pages.dev" target="_blank" rel="noopener noreferrer">play in browser ↗</a></p>
+        </div>
+      </div>
       <a class="steam-strip" href="https://steamcommunity.com/id/100deaths" target="_blank" rel="noopener noreferrer" aria-label="Steam profile: razvanwir SKINS, level 65">
         <span class="steam-id">steam: <strong>razvanwir SKINS</strong> <span class="steam-level">[lvl 65]</span></span>
         <span class="steam-games">CS2 ~1,045h · Farming Sim 25 942h · Assetto Corsa 447h</span>
@@ -350,8 +420,10 @@
       <p class="contact-text"><strong>What I am looking for:</strong> my first entry-level role in remote
         IT support or game testing / QA (Bucharest works for games). I am learning in
         public through personal projects, and a team that provides onboarding and
-        training would be a good fit. The fastest way to reach me is GitHub or Instagram.</p>
+        training would be a good fit. The fastest way to reach me is email.</p>
       <ul class="contact-list">
+        <li><span class="dim">email&nbsp;&nbsp;&nbsp;&nbsp;</span><a href="mailto:justrazvan94@gmail.com">justrazvan94@gmail.com</a></li>
+        <li><span class="dim">resume&nbsp;&nbsp;&nbsp;</span><a href="cv.pdf" aria-label="View resume, PDF">cv.pdf</a></li>
         <li><span class="dim">github&nbsp;&nbsp;&nbsp;</span><a href="https://github.com/razvanwir" target="_blank" rel="noopener noreferrer">github.com/razvanwir ↗</a></li>
         <li><span class="dim">instagram</span><a href="https://www.instagram.com/razvanwir" target="_blank" rel="noopener noreferrer">@razvanwir ↗</a></li>
         <li><span class="dim">steam&nbsp;&nbsp;&nbsp;&nbsp;</span><a href="https://steamcommunity.com/id/100deaths" target="_blank" rel="noopener noreferrer">id/100deaths ↗</a></li>
