@@ -370,6 +370,7 @@ section[id]{scroll-margin-top:64px}
 .qa-proof{margin-top:1.8rem}
 .qa-proof>h3{font-family:var(--mono);font-size:1rem;margin-bottom:.9rem}
 .bug-report{border:1px solid var(--line2);background:#050705;padding:1.3rem;font-family:var(--mono)}
+.bug-report+.bug-report{margin-top:1rem}
 .bug-head{color:var(--text);line-height:1.6;margin-bottom:1rem}
 .bug-head .dim{display:block;font-size:.85rem}
 .bug-report dl{display:grid;gap:.55rem}

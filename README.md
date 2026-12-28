@@ -16,23 +16,23 @@ testing / QA (for games, Bucharest works too).
 - **01 what I do** — IT support tools and game testing/design: how
   I learn, how I work through a problem, how I write a bug report.
 - **02 projects** (`ls -la` table, three highlights first) —
-  [NetSweep](https://github.com/razvanwir/NetSweep) 1.4.0,
+  [NetSweep](https://github.com/razvanwir/NetSweep) 1.4.1,
   [NetDiag](https://github.com/razvanwir/NetDiag),
   [LogLens](https://github.com/razvanwir/LogLens),
   [UpWatch](https://github.com/razvanwir/UpWatch) (Go) and
-  [SysSnap](https://github.com/razvanwir/SysSnap) (C#) 0.2.0,
+  [SysSnap](https://github.com/razvanwir/SysSnap) (C#) 0.2.1,
   [pidledger](https://github.com/razvanwir/pidledger),
   [bootdiff](https://github.com/razvanwir/bootdiff),
   [gguffit](https://github.com/razvanwir/gguffit),
   [lockoutsrc](https://github.com/razvanwir/lockoutsrc) and
-  [gwflip](https://github.com/razvanwir/gwflip) (Go) 0.3.0, and
+  [gwflip](https://github.com/razvanwir/gwflip) (Go) 0.3.1, and
   [GeoQuiz România](https://github.com/razvanwir/GeoQuiz) 1.6.0 —
   a web-only browser game, nothing to install; multiplayer race
   and global leaderboard, live at
   https://razvanwir-geoquiz.pages.dev.
-- **03 qa-game** — the game I built, test and tune, with a real
-  GeoQuiz bug report: steps, expected vs actual, root cause, fix,
-  retest.
+- **03 qa-game** — the game I built, test and tune, with real
+  bug reports from my own projects (GeoQuiz, NetSweep, lockoutsrc,
+  bootdiff): steps, expected vs actual, root cause, fix, retest.
 - **04 contact** — email first:
   [justrazvan94@gmail.com](mailto:justrazvan94@gmail.com).
   GitHub and Instagram links live in the hero.
