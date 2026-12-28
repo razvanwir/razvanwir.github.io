@@ -14,6 +14,11 @@
   function pinToTop() {
     if (!window.location.hash) {
       window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+    } else {
+      /* Direct #section link: land on that section (manual scroll
+         restoration otherwise left the page at the top). */
+      var target = document.getElementById(window.location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
     }
   }
   pinToTop();
@@ -447,11 +452,7 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
-    revealEls.forEach(function (el, i) {
-      // Slight stagger for elements revealed together.
-      el.style.transitionDelay = (i % 4) * 70 + "ms";
-      observer.observe(el);
-    });
+    revealEls.forEach(function (el) { observer.observe(el); });
   }
 
 /* ---------- Workbench scrollspy ----------

@@ -11,6 +11,8 @@
        back down at the terminal, and the replay kept it there. */
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     if (!location.hash) window.scrollTo(0, 0);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document.documentElement.classList.add("has-reveal");
   </script>
   <link rel="canonical" href="https://razvanwir.pages.dev/">
   <meta name="theme-color" content="#0a0d0a">
@@ -63,7 +65,6 @@
         <a href="cv.pdf" aria-label="View resume, PDF">resume.pdf</a>
         <a class="side-mail" href="mailto:justrazvan94@gmail.com">justrazvan94@gmail.com</a>
       </nav>
-      <p class="side-note">tip: click the terminal to skip the tour</p>
     </aside>
     <div class="content">
   <main id="main">
@@ -179,7 +180,7 @@
     </section>
 
     <!-- 01 WHAT I DO -->
-    <section class="section" id="tracks" aria-labelledby="tracks-heading">
+    <section class="section reveal" id="tracks" aria-labelledby="tracks-heading">
       <h2 id="tracks-heading" class="section-head"><span class="dim">##</span> 01 — what I do, and how I learn</h2>
       <div class="tracks">
         <article class="track">
@@ -217,7 +218,7 @@
     </section>
 
     <!-- 02 TOOLS -->
-    <section class="section" id="l1" aria-labelledby="l1-heading">
+    <section class="section reveal" id="l1" aria-labelledby="l1-heading">
       <h2 id="l1-heading" class="section-head"><span class="dim">##</span> 02 — tools I built while learning IT support <span class="dim section-cmd">$ ls -la ~/projects/tools</span></h2>
       <div class="featured" aria-label="Highlighted IT support tools">
         <article class="featured-item">
@@ -328,7 +329,7 @@
     </section>
 
     <!-- 03 GAME -->
-    <section class="section" id="qa-design" aria-labelledby="qa-heading">
+    <section class="section reveal" id="qa-design" aria-labelledby="qa-heading">
       <h2 id="qa-heading" class="section-head"><span class="dim">##</span> 03 — the game I built, test and tune <span class="dim section-cmd">$ ls -la ~/projects/games</span></h2>
       <div class="pkg-table" role="table" aria-label="Game projects">
         <div class="pkg-row pkg-head" role="row">
@@ -393,13 +394,17 @@
     </section>
 
     <!-- 04 CONTACT -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
+    <section class="section reveal" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading" class="section-head"><span class="dim">##</span> 04 — contact</h2>
-      <p class="contact-lead"><span class="prompt">razvan@lab:~$</span> ./looking-for --first-role --onboarding</p>
-      <p class="contact-text">The fastest way to reach me is email — I read everything and reply plainly.</p>
-      <nav class="hero-actions contact-actions" aria-label="Contact actions">
-        <a class="action-btn action-primary" href="mailto:justrazvan94@gmail.com">./send-email</a>
-      </nav>
+      <div class="contact-panel">
+        <p class="contact-lead"><span class="prompt">razvan@lab:~$</span> ./looking-for --first-role --onboarding</p>
+        <p class="contact-big"><a href="mailto:justrazvan94@gmail.com">justrazvan94@gmail.com</a></p>
+        <p class="contact-text">The fastest way to reach me is email — I read everything and reply plainly.
+          First entry-level role in remote IT support or game testing / QA; for games, Bucharest works too.</p>
+        <nav class="hero-actions contact-actions" aria-label="Contact actions">
+          <a class="action-btn action-primary" href="mailto:justrazvan94@gmail.com">./send-email</a>
+        </nav>
+      </div>
     </section>
   </main>
 
