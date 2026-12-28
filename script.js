@@ -85,7 +85,7 @@
   })();
 
   /* ---------- Terminal session on replay ----------
-     whoami -> cat status.txt -> neofetch -> ls projects/, then a tour:
+     whoami -> neofetch -> ls projects/, then a tour:
      cd into each project, run it in its language (npm/python/dotnet/go),
      cd ~, cat greetings.txt (Happy New Year, EN + RO) as the closing
      message, then clear, like a real session. After clear the fresh prompt
@@ -104,9 +104,7 @@
     ["bootdiff diff --quiet", "bootdiff 0.3.1 py — new autostart found"],
     ["gguffit model.gguf --reserve-gb 1", "gguffit 0.3.1 py — VRAM + KV cache fit"],
     ["gwflip report --quiet", "gwflip 0.3.1 go — gateway flips logged"],
-    ["./playtest geoquiz --report-bugs", "geoquiz 1.6.0 web-only — reproduce, steps,\nexpected vs actual, retest the fix"],
-    ["./view-resume", "cv.pdf — first entry-level role,\nIT support or game testing / QA"],
-    ["./looking-for --first-role --onboarding", "remote IT support, or game testing / QA\nmail: justrazvan94@gmail.com"]
+    ["./playtest geoquiz --report-bugs", "geoquiz 1.6.0 web-only — reproduce, steps,\nexpected vs actual, retest the fix"]
   ];
 
   var typedEl = document.getElementById("typed");
