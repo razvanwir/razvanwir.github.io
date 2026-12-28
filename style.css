@@ -449,3 +449,9 @@ section[id]{scroll-margin-top:64px}
 .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,3.6rem)}
 @media (max-width:1080px){.hero-grid{grid-template-columns:1fr}}
 @media (max-width:820px){.profile-links{gap:.4rem .9rem;font-size:.84rem}}
+
+/* Centre axis: topbar brand/nav align with the centred main
+   container (max 1240px + same inline padding), so the page
+   does not look pulled to the edges after removing the panel. */
+.topbar{padding-left:max(clamp(1.2rem,3.5vw,2.6rem),calc((100vw - 1240px)/2 + 2.6rem));
+  padding-right:max(clamp(1.2rem,3.5vw,2.6rem),calc((100vw - 1240px)/2 + 2.6rem))}
