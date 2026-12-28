@@ -455,3 +455,24 @@ section[id]{scroll-margin-top:64px}
    does not look pulled to the edges after removing the panel. */
 .topbar{padding-left:max(clamp(1.2rem,3.5vw,2.6rem),calc((100vw - 1240px)/2 + 2.6rem));
   padding-right:max(clamp(1.2rem,3.5vw,2.6rem),calc((100vw - 1240px)/2 + 2.6rem))}
+
+/* Topbar positioning: prompt and nav share one baseline/box height,
+   on the exact centre axis of main. 100% (not 100vw) so the
+   scrollbar does not shift the bar a few px off-axis. */
+.topbar{min-height:4rem;padding-top:.65rem;padding-bottom:.65rem;align-items:center;
+  padding-left:max(clamp(1.2rem,3.5vw,2.6rem),calc((100% - 1240px)/2 + 2.6rem));
+  padding-right:max(clamp(1.2rem,3.5vw,2.6rem),calc((100% - 1240px)/2 + 2.6rem))}
+.brand{display:inline-flex;align-items:center;min-height:2.25rem;
+  padding:.35rem 0;font-size:.95rem;line-height:1}
+.topbar nav{display:flex;align-items:center}
+.nav-links{align-items:center;gap:clamp(1.1rem,2.2vw,1.7rem)}
+.nav-links a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.25rem;
+  padding:.35rem 0;font-size:.9rem;line-height:1}
+@media (max-width:860px){
+  .topbar{min-height:3.75rem;padding-top:.55rem;padding-bottom:.55rem;gap:.75rem}
+  .brand{font-size:.88rem}
+  .nav-toggle{display:inline-flex;align-items:center;min-height:2.25rem;
+    padding:.35rem .7rem;line-height:1}
+  .nav-links{padding-left:clamp(1.2rem,3.5vw,2.6rem);
+    padding-right:clamp(1.2rem,3.5vw,2.6rem)}
+}
