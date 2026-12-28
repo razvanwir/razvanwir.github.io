@@ -157,7 +157,6 @@ h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:.95;letter-spacing:-.045em;fon
 .section{padding:clamp(2.8rem,7vh,4.5rem) 0 0}
 .section-head{font-size:1.05rem;font-weight:700;border-bottom:1px solid var(--line2);
   padding-bottom:.7rem;margin-bottom:2rem}
-.section-cmd{font-weight:400;font-size:.85rem;margin-left:1rem}
 .section-note{color:var(--muted);font-size:.88rem;margin-top:1.2rem}
 
 .readme{display:grid;grid-template-columns:minmax(0,46rem)}
@@ -238,7 +237,6 @@ article.pkg-row:hover h3 a{text-decoration:underline}
   .nav-links.open{display:flex}
   .nav-links li{padding:.55rem 0;border-bottom:1px dashed var(--line)}
   .topbar{position:relative}
-  .section-cmd{display:block;margin:.3rem 0 0}
   .steam-strip{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
