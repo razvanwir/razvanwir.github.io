@@ -305,7 +305,6 @@ body{font-family:var(--sans);font-size:16px}
   background:var(--green);margin-right:.55rem;vertical-align:1px}
 .side-status div{display:flex;justify-content:space-between;gap:.6rem;padding:.34rem .55rem}
 .side-status dt{color:var(--dim)} .side-status dd{color:var(--text);text-align:right}
-.side-note{margin:1.2rem .55rem 0;color:var(--dim);font-size:.78rem;line-height:1.55}
 .content{min-width:0}
 main{max-width:1240px;margin:0;padding:0 clamp(1.2rem,3.5vw,2.6rem)}
 .site-footer{max-width:1240px;margin:4.5rem 0 0;padding-left:clamp(1.2rem,3.5vw,2.6rem);
@@ -317,10 +316,12 @@ main{max-width:1240px;margin:0;padding:0 clamp(1.2rem,3.5vw,2.6rem)}
 .hero-kicker{font-family:var(--mono);font-size:.84rem;color:var(--amber);margin-bottom:.9rem}
 .hero-kicker .amber{color:var(--amber)}
 h1{font-size:clamp(3.4rem,6.2vw,5.6rem);letter-spacing:-.02em;color:#f2f5f0}
-/* Hat fix: reserve headroom above the title and keep the hat small
-   and clear of the kicker text (preview overlapped "yet"). */
-body.xmas h1{padding-top:.42em;margin-top:-.42em}
-.santa-hat{width:.58em;top:-.30em;left:56%}
+/* Hat placement: brim rests across the top of the final N, centred
+   over the letter with a slight natural tilt. The extra headroom
+   keeps the pompom clear of the kicker above. */
+body.xmas h1{padding-top:.50em;margin-top:-.30em}
+.santa-hat{width:.82em;top:-.37em;left:53%;
+  transform:translateX(-50%) rotate(7deg);transform-origin:50% 85%}
 .hero-role{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.28;font-weight:700;margin:1.3rem 0 1.1rem}
 .hero-text{max-width:36rem}
 .looking{border:1px solid #35543a;background:var(--panel2);padding:1.05rem 1.2rem;
@@ -365,7 +366,7 @@ article.pkg-row:hover p,article.pkg-row:hover .pkg-meta{color:var(--muted)}
   .workbench{display:block}
   .sidebar{position:static;height:auto;overflow:visible;border-right:0;
     border-bottom:1px solid var(--line);padding:.8rem clamp(1rem,4vw,1.6rem)}
-  .side-head,.side-status,.side-note{display:none}
+  .side-head,.side-status{display:none}
   .side-nav{display:flex;gap:.3rem;overflow-x:auto;padding-bottom:.2rem}
   .side-nav a{border-left:0;border-bottom:2px solid transparent;padding:.35rem .5rem}
   .side-nav a.on{border-bottom-color:var(--green)}

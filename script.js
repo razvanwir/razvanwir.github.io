@@ -94,7 +94,7 @@
     ["loglens /var/log/syslog --level error", "3 error groups, hourly timeline\ntop: ConnectionTimeout x14"],
     ["upwatch --file targets.txt --watch 60s", "[up] example.com  200  84ms\n3 up, 0 down"],
     ["./playtest geoquiz --report-bugs", "reproduce - steps - expected vs actual\nbug report ready"],
-    ["./looking-for --first-job --with-training", "IT support remote, or game testing - no experience yet"],
+    ["./looking-for --first-role --onboarding", "remote IT support, or game testing / QA"],
     ["./what-i-do", "IT tools + my own game, learning in public"]
   ];
 
