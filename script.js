@@ -175,7 +175,18 @@
     var started = false;   // replay loop has begun
     var stopped = false;   // click-skip: parked on the cleared prompt
 
-    // Waits out a hidden tab only; a click-skip cuts any wait short.
+    // Pause while the terminal is off-screen: typing into a box
+    // nobody sees still costs layout/paint on every character and
+    // made scrolling the rest of the page feel laggy, especially
+    // on phones. The prompt is already rendered, so pausing never
+    // leaves a blank terminal; it resumes where it left off.
+    var termVisible = true;
+    if (terminal && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        termVisible = entries[0].isIntersecting;
+      }, { rootMargin: "80px" }).observe(terminal);
+    }
+    // Waits out a hidden tab / off-screen terminal; click-skip cuts short.
     // (Gating on the terminal being in view left it blank for whole
     // seconds at load whenever it sat below the fold.)
     function sleep(ms) {
@@ -185,7 +196,7 @@
         (function check() {
           if (stopped) { resolve(); return; }
           var now = Date.now();
-          if (!document.hidden) remaining -= now - last;
+          if (!document.hidden && termVisible) remaining -= now - last;
           last = now;
           if (remaining <= 1) { resolve(); return; } // 1ms: float residue
           window.setTimeout(check, Math.min(remaining, 160));
@@ -471,12 +482,16 @@
     var footerYearEl = document.getElementById("year");
     var state = "";
 
+    var bucharestFmt = null;
+    try {
+      bucharestFmt = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Bucharest",
+        year: "numeric", month: "numeric", day: "numeric"
+      });
+    } catch (e) {}
     function bucharestParts(now) {
       try {
-        var parts = new Intl.DateTimeFormat("en-CA", {
-          timeZone: "Europe/Bucharest",
-          year: "numeric", month: "numeric", day: "numeric"
-        }).formatToParts(new Date(now));
+        var parts = bucharestFmt.formatToParts(new Date(now));
         var out = {};
         parts.forEach(function (part) { out[part.type] = Number(part.value); });
         return out;
@@ -518,27 +533,37 @@
         timeEl.setAttribute("aria-label", "Timp rămas până la trecerea în " + year);
       }
     }
+    var lastShown = "";
+    function showTime(text) {
+      if (text !== lastShown) { lastShown = text; timeEl.textContent = text; }
+    }
     function tick() {
       var now = Date.now();
       var here = bucharestParts(now);
+      var delay = 1000;
       if (here.month === 1 && here.day === 1) {
         setState("new-year", here.year);
-        timeEl.textContent = String(here.year);
-        return;
-      }
-      var year = here.year + 1;
-      var target = Date.UTC(here.year, 11, 31, 22, 0, 0); // 1 Jan 00:00 EET
-      var left = target - now;
-      if (left <= 10000) {
-        setState("final", year);
-        timeEl.textContent = String(Math.max(1, Math.ceil(left / 1000)));
+        showTime(String(here.year));
+        delay = 60000; // holds all day; check again in a minute
       } else {
-        setState("countdown", year);
-        timeEl.textContent = format(left);
+        var year = here.year + 1;
+        var target = Date.UTC(here.year, 11, 31, 22, 0, 0); // 1 Jan 00:00 EET
+        var left = target - now;
+        if (left <= 10000) {
+          setState("final", year);
+          showTime(String(Math.max(1, Math.ceil(left / 1000))));
+          delay = 200; // final count: snappy 10..1
+        } else {
+          setState("countdown", year);
+          showTime(format(left));
+          // Wake just after the next whole second flips.
+          delay = 1000 - (now % 1000) + 20;
+          if (left - delay <= 10000) delay = Math.max(50, left - 10000);
+        }
       }
+      window.setTimeout(tick, delay);
     }
     tick();
-    window.setInterval(tick, 200);
   })();
 
   /* ---------- Footer year (Europe/Bucharest, ca countdown-ul) ---------- */
@@ -567,62 +592,85 @@
   var lightsEl = document.querySelector(".xmas-lights");
   function buildLights() {
     if (!lightsEl || lightsEl.children.length) return;
-    for (var i = 0; i < 48; i++) {
+    var dotCount = Math.max(18, Math.min(48, Math.floor(window.innerWidth / 26)));
+    for (var i = 0; i < dotCount; i++) {
       var dot = document.createElement("i");
       dot.style.setProperty("--tw-dur", (2.8 + (i % 7) * 0.35).toFixed(2) + "s");
       dot.style.setProperty("--tw-delay", (-(i % 11) * 0.31).toFixed(2) + "s");
       lightsEl.appendChild(dot);
     }
   }
+  var snowStarted = false;
+  var snowFrame = null;
   function startSnow() {
     if (!snowCanvas || reduceMotion || snowAnim) return;
+    if (snowStarted) { // listeners/flakes already wired; just resume
+      snowAnim = window.requestAnimationFrame(snowFrame);
+      return;
+    }
+    snowStarted = true;
     var ctx = snowCanvas.getContext("2d");
     var flakes = [];
+    var viewW = window.innerWidth, viewH = window.innerHeight;
     function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      snowCanvas.width = window.innerWidth * dpr;
-      snowCanvas.height = window.innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // DPR 1: soft 1px flakes gain nothing from retina rendering,
+      // but a full-screen canvas at DPR 1.5-3 repaints 2-9x the
+      // pixels every frame -- the main scroll-lag source on phones.
+      viewW = window.innerWidth; viewH = window.innerHeight;
+      snowCanvas.width = viewW;
+      snowCanvas.height = viewH;
     }
     resize();
-    window.addEventListener("resize", resize);
-    var count = Math.min(42, Math.max(18, Math.floor(window.innerWidth / 34)));
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
+    });
+    var count = Math.min(34, Math.max(16, Math.floor(viewW / 40)));
     for (var i = 0; i < count; i++) {
       var depth = Math.random(); // 0 = far (small, slow, dim), 1 = near
       flakes.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
         r: 0.6 + depth * 0.9,
         speed: 0.18 + depth * 0.45,
         sway: 6 + Math.random() * 14,
         phase: Math.random() * Math.PI * 2,
         swaySpeed: 0.25 + Math.random() * 0.35,
-        alpha: 0.15 + depth * 0.35,
+        style: "rgba(255,255,255," + (0.15 + depth * 0.35).toFixed(2) + ")",
         t: Math.random() * 100
       });
     }
     var wind = 0.06;
-    function frame() {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    var lastFrame = 0;
+    function frame(now) {
+      snowAnim = window.requestAnimationFrame(frame);
+      // ~30fps is plenty for drifting snow and halves the repaint
+      // cost; movement scales with elapsed time so speed is unchanged.
+      if (now && now - lastFrame < 32) return;
+      var step = lastFrame ? Math.min(3, (now - lastFrame) / 16.7) : 1;
+      lastFrame = now || 0;
+      ctx.clearRect(0, 0, viewW, viewH);
       flakes.forEach(function (f) {
-        f.t += 0.016;
-        f.y += f.speed;
-        f.x += wind + Math.cos(f.phase + f.t * f.swaySpeed) * 0.12;
-        if (f.y > window.innerHeight + 4) { f.y = -4; f.x = Math.random() * window.innerWidth; }
-        if (f.x > window.innerWidth + 4) f.x = -4;
-        ctx.fillStyle = "rgba(255,255,255," + f.alpha.toFixed(2) + ")";
+        f.t += 0.016 * step;
+        f.y += f.speed * step;
+        f.x += (wind + Math.cos(f.phase + f.t * f.swaySpeed) * 0.12) * step;
+        if (f.y > viewH + 4) { f.y = -4; f.x = Math.random() * viewW; }
+        if (f.x > viewW + 4) f.x = -4;
+        ctx.fillStyle = f.style;
         ctx.beginPath();
         ctx.arc(f.x + Math.sin(f.phase + f.t * f.swaySpeed) * f.sway * 0.15, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
       });
-      snowAnim = window.requestAnimationFrame(frame);
     }
-    frame();
+    snowFrame = frame;
+    snowAnim = window.requestAnimationFrame(frame);
     document.addEventListener("visibilitychange", function () {
       if (document.hidden && snowAnim) {
         window.cancelAnimationFrame(snowAnim); snowAnim = null;
       } else if (!document.hidden && document.body.classList.contains("xmas") && !snowAnim) {
-        frame();
+        lastFrame = 0;
+        snowAnim = window.requestAnimationFrame(frame);
       }
     });
   }

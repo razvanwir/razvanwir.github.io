@@ -25,7 +25,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 .prompt-path{color:var(--amber);font-weight:700}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--green);color:var(--ink);padding:.5rem 1rem;z-index:99}
 .skip-link:focus{left:0}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:50;display:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none;transform:translateZ(0)}
 body.xmas #snow{display:block}
 /* Original Christmas lights: a simple strip of coloured glowing dots,
    now with a gentle staggered twinkle. */
@@ -34,14 +34,14 @@ body.xmas #snow{display:block}
   justify-content:space-around;padding:0 6px}
 body.xmas .xmas-lights{display:flex}
 .xmas-lights i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;
-  background:#e0a458;box-shadow:0 0 8px 2px currentColor;color:#e0a458;
+  background:#e0a458;box-shadow:0 0 6px 1px currentColor;color:#e0a458;
   animation:xmas-twinkle var(--tw-dur,3.6s) ease-in-out var(--tw-delay,0s) infinite}
 .xmas-lights i:nth-child(5n+1){background:#e05a4e;color:#e05a4e}
 .xmas-lights i:nth-child(5n+2){background:#f5c04e;color:#f5c04e}
 .xmas-lights i:nth-child(5n+3){background:#5fbf77;color:#5fbf77}
 .xmas-lights i:nth-child(5n+4){background:#5b8def;color:#5b8def}
 .xmas-lights i:nth-child(5n){background:#e88bb0;color:#e88bb0}
-@keyframes xmas-twinkle{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes xmas-twinkle{0%,100%{opacity:.45}50%{opacity:1}}
 .xmas-tag{display:none;color:var(--amber)}
 body.xmas .xmas-tag{display:inline}
 /* Santa hat sits on the final N of RAZVAN, tilted, brim overlapping
