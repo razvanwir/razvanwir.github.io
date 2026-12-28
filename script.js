@@ -93,7 +93,9 @@
     ["netdiag example.com --ports 80,443", "[ok] dns  resolved\n[ok] tls  certificate valid\nverdict: reachable"],
     ["loglens /var/log/syslog --level error", "3 error groups, hourly timeline\ntop: ConnectionTimeout x14"],
     ["upwatch --file targets.txt --watch 60s", "[up] example.com  200  84ms\n3 up, 0 down"],
-    ["./hire-me --remote --l1", "open to remote L1 IT support roles"]
+    ["./playtest geoquiz --report-bugs", "reproduce - steps - expected vs actual\nbug report ready"],
+    ["./looking-for --first-job --with-training", "IT support remote, or game testing - no experience yet"],
+    ["./what-i-do", "IT tools + my own game, learning in public"]
   ];
 
   var typedEl = document.getElementById("typed");
@@ -168,8 +170,8 @@
         '</span>:<span class="prompt-path">' + m[2] + '</span>$';
     });
     function setTitle(cwd) {
-      if (termHead) termHead.lastChild.textContent =
-        "razvan@lab tty1 · " + cwd;
+      var titleEl = termHead ? termHead.querySelector(".term-title") : null;
+      if (titleEl) titleEl.textContent = "razvan@lab tty1 · " + cwd;
     }
 
     var started = false;   // replay loop has begun
@@ -445,6 +447,37 @@
       observer.observe(el);
     });
   }
+
+/* ---------- Workbench scrollspy ----------
+     Sidebar file list + top nav follow the section on screen. */
+  (function scrollspy() {
+    var links = document.querySelectorAll("[data-spy]");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    var navByHash = {};
+    document.querySelectorAll(".nav-links a[href^='#']").forEach(function (a) {
+      navByHash[a.getAttribute("href").slice(1)] = a;
+    });
+    function activate(id) {
+      links.forEach(function (a) {
+        a.classList.toggle("on", a.getAttribute("data-spy") === id);
+      });
+      Object.keys(navByHash).forEach(function (key) {
+        navByHash[key].classList.toggle("on", key === id);
+      });
+    }
+    var seen = {};
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      var order = ["top", "tracks", "l1", "qa-design", "contact"];
+      for (var i = order.length - 1; i >= 0; i--) {
+        if (seen[order[i]]) { activate(order[i]); return; }
+      }
+    }, { rootMargin: "-30% 0px -55% 0px" });
+    ["top", "tracks", "l1", "qa-design", "contact"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  })();
 
   /* ---------- Mobile navigation ---------- */
   var toggle = document.querySelector(".nav-toggle");

@@ -254,3 +254,135 @@ article.pkg-row:hover h3 a{text-decoration:underline}
   .xmas-lights *{animation:none!important}
   #snow{display:none!important}
 }
+
+/* Two tracks, kept separate: square hairline panels, no gradients. */
+.hero-tracks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);border:1px solid var(--line2);margin:1.4rem 0}
+.hero-track{background:var(--panel);padding:1rem;display:flex;flex-direction:column;gap:.45rem;color:var(--muted);font-size:.92rem}
+.hero-track strong{color:var(--text);font-size:1.05rem}
+.hero-track:hover{background:var(--ink);color:var(--muted)}
+.hero-track:hover strong{color:var(--green)}
+.track-tag{color:var(--amber);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em}
+.track-cmd{color:var(--green);font-size:.85rem;margin-top:auto}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line2)}
+.track{background:var(--panel);padding:1.4rem}
+.track h3{font-size:1.25rem;margin:.3rem 0 .8rem}
+.track p{color:var(--muted);margin-bottom:1rem}
+.track strong{color:var(--text)}
+.track-link a{color:var(--green)}
+.track-link a:hover{text-decoration:underline}
+.config{margin-top:1.4rem}
+.config-single{grid-template-columns:1fr}
+@media (max-width:860px){.hero-tracks,.tracks{grid-template-columns:1fr}}
+
+/* ===== G — Workbench (2026-12-28) =====
+   Real working software layout: workspace sidebar, terminal window,
+   project table. Flat colours only, square corners, no gradients. */
+:root{
+  --ink:#0a0d0a; --panel:#0e130e; --panel2:#101a11;
+  --line:#263026; --line2:#2c3a2c;
+  --text:#eef3ec; --muted:#a9bda9; --dim:#71856f;
+  --green:#4ade80; --amber:#f5c542; --red:#e5484d;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"DejaVu Sans",Arial,sans-serif;
+}
+body{font-family:var(--sans);font-size:16px}
+.topbar{padding:.8rem clamp(1rem,3vw,1.6rem);background:rgba(10,13,10,.96);font-family:var(--mono)}
+.brand{color:var(--muted)} .brand .accent{color:var(--green)}
+.nav-links a{padding-bottom:.2rem;border-bottom:2px solid transparent}
+.nav-links a.on{color:var(--text);border-bottom-color:var(--green)}
+
+.workbench{display:grid;grid-template-columns:212px minmax(0,1fr);align-items:start}
+.sidebar{position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;
+  border-right:1px solid var(--line);padding:1.5rem 1.15rem 2rem;
+  font-family:var(--mono);font-size:.86rem;color:var(--muted)}
+.side-head{font-size:.68rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--dim);margin:1.6rem 0 .6rem}
+.side-head:first-child{margin-top:0}
+.side-nav a,.side-links a{display:block;padding:.42rem .55rem;color:var(--muted);
+  border-left:3px solid transparent;white-space:nowrap}
+.side-nav a:hover,.side-links a:hover{color:var(--text)}
+.side-nav a.on{background:#16241a;color:var(--green);border-left-color:var(--green)}
+.side-dot{display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--green);margin-right:.55rem;vertical-align:1px}
+.side-status div{display:flex;justify-content:space-between;gap:.6rem;padding:.34rem .55rem}
+.side-status dt{color:var(--dim)} .side-status dd{color:var(--text);text-align:right}
+.side-note{margin:1.2rem .55rem 0;color:var(--dim);font-size:.78rem;line-height:1.55}
+.content{min-width:0}
+main{max-width:1240px;margin:0;padding:0 clamp(1.2rem,3.5vw,2.6rem)}
+.site-footer{max-width:1240px;margin:4.5rem 0 0;padding-left:clamp(1.2rem,3.5vw,2.6rem);
+  padding-right:clamp(1.2rem,3.5vw,2.6rem);font-family:var(--mono)}
+
+.hero{display:block;padding:clamp(2.2rem,5vh,3.4rem) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:clamp(1.8rem,3.5vw,3rem);align-items:start}
+.hero-kicker{font-family:var(--mono);font-size:.84rem;color:var(--amber);margin-bottom:.9rem}
+.hero-kicker .amber{color:var(--amber)}
+h1{font-size:clamp(3.4rem,6.2vw,5.6rem);letter-spacing:-.02em;color:#f2f5f0}
+/* Hat fix: reserve headroom above the title and keep the hat small
+   and clear of the kicker text (preview overlapped "yet"). */
+body.xmas h1{padding-top:.42em;margin-top:-.42em}
+.santa-hat{width:.58em;top:-.30em;left:56%}
+.hero-role{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.28;font-weight:700;margin:1.3rem 0 1.1rem}
+.hero-text{max-width:36rem}
+.looking{border:1px solid #35543a;background:var(--panel2);padding:1.05rem 1.2rem;
+  color:var(--text);line-height:1.6}
+.looking strong{color:var(--green)}
+
+.terminal{background:#050705;border-color:var(--line2);
+  box-shadow:12px 12px 0 #131a13;margin-right:12px}
+.term-head{justify-content:space-between;background:#050705;color:#8fa58f;
+  font-family:var(--mono);padding:.6rem .9rem}
+.term-dots i{width:10px;height:10px;background:#314531}
+.term-dots i:first-child{background:#b3352c}
+.term-dots i:nth-child(2){background:#314531}
+.term-dots i:last-child{background:#314531}
+.term-body{font-family:var(--mono);height:min(27rem,66vh)}
+
+.hero-tracks{gap:1.3rem;background:none;border:0;margin:2.2rem 0 0}
+.hero-track{border:1px solid var(--line2);background:var(--panel);padding:1.5rem}
+.hero-track strong{font-size:1.45rem}
+.track-tag{color:var(--green);font-family:var(--mono);letter-spacing:.16em}
+.track-cmd{color:var(--amber);font-family:var(--mono)}
+
+.status-strip{margin-top:2.2rem;font-family:var(--mono)}
+.revelion{font-family:var(--mono)}
+.section-head{font-family:var(--mono);font-size:1rem}
+.track h3{font-size:1.4rem}
+.ticket-steps,.track-link,.section-note{font-family:var(--mono)}
+.pkg-table{border:0;font-family:var(--mono)}
+.pkg-row{grid-template-columns:10rem 5rem 4rem 1fr 8.5rem;border-bottom:1px solid #1b251b}
+.pkg-head{background:none;border-bottom:1px solid var(--line2)}
+article.pkg-row:hover{background:#131a13;color:var(--text)}
+article.pkg-row:hover a{color:var(--green)}
+article.pkg-row:hover p,article.pkg-row:hover .pkg-meta{color:var(--muted)}
+.config-block h3,.config-block li{font-family:var(--mono)}
+.steam-strip,.contact-lead,.contact-list{font-family:var(--mono)}
+
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr}
+  .terminal{max-width:44rem}
+}
+@media (max-width:820px){
+  .workbench{display:block}
+  .sidebar{position:static;height:auto;overflow:visible;border-right:0;
+    border-bottom:1px solid var(--line);padding:.8rem clamp(1rem,4vw,1.6rem)}
+  .side-head,.side-status,.side-note{display:none}
+  .side-nav{display:flex;gap:.3rem;overflow-x:auto;padding-bottom:.2rem}
+  .side-nav a{border-left:0;border-bottom:2px solid transparent;padding:.35rem .5rem}
+  .side-nav a.on{border-bottom-color:var(--green)}
+  .side-links{display:none}
+  h1{font-size:clamp(3rem,13vw,4.2rem)}
+  .hero-role br{display:none}
+  .terminal{margin-right:8px;box-shadow:8px 8px 0 #131a13}
+  .term-body{height:min(24rem,60vh);font-size:.8rem}
+  .pkg-row{grid-template-columns:1fr auto;
+    grid-template-areas:"name links" "meta ver" "desc desc";row-gap:.3rem}
+  .pkg-lang{grid-area:meta} .pkg-ver{grid-area:ver;text-align:right}
+  .pkg-ver::before{content:"v";color:var(--dim)}
+  .status-strip{grid-template-columns:1fr}
+  .status-strip div{border-right:0}
+}
+/* G fix pass: sidebar status on one line, mobile role spacing */
+.side-status dt,.side-status dd{white-space:nowrap}
+.side-status{font-size:.8rem}
+@media (max-width:820px){.hero-role br{display:inline}}
+section[id]{scroll-margin-top:64px}
