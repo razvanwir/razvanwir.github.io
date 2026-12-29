@@ -105,14 +105,14 @@
   var roles = [
     ["netsweep -t lab.example", "netsweep 1.4.1 py — ports, services, TLS\n22 ssh · 80 http · 443 https"],
     ["netdiag example.com --only dns,tls", "netdiag 0.2.1 py — which layer is down?\n[ok] dns · [ok] tls · verdict: reachable"],
-    ["loglens app.log --grep error", "loglens 0.2.1 py — errors grouped, not buried\ntop: ConnectionTimeout x14"],
-    ["lockoutsrc events.xml --quiet", "lockoutsrc 0.3.1 py — AD lockout source\nuser + machine, named"],
-    ["upwatch --file targets.txt --watch 60s", "upwatch 0.2.1 go — uptime + TLS expiry\n[up] example.com 200 84ms"],
-    ["syssnap --quiet", "syssnap 0.2.1 c# — ticket snapshot\nsnapshot.md, paste-ready"],
+    ["loglens app.log --grep error", "loglens 0.3.0 py — errors grouped, not buried\ntop: ConnectionTimeout x14"],
+    ["lockoutsrc events.xml --quiet", "lockoutsrc 0.4.0 py — AD lockout source\nuser + machine, named"],
+    ["upwatch --file targets.txt --watch 60s", "upwatch 0.3.0 go — uptime + TLS expiry\n[up] example.com 200 84ms"],
+    ["syssnap --quiet", "syssnap 0.3.0 c# — ticket snapshot\nsnapshot.md, paste-ready"],
     ["pidledger report timeline.jsonl", "pidledger 0.3.1 py — who spawned what"],
-    ["bootdiff diff --quiet", "bootdiff 0.3.1 py — new autostart found"],
-    ["gguffit model.gguf --reserve-gb 1", "gguffit 0.3.1 py — VRAM + KV cache fit"],
-    ["gwflip report --quiet", "gwflip 0.3.1 go — gateway flips logged"],
+    ["bootdiff diff --quiet", "bootdiff 0.4.0 py — new autostart found"],
+    ["gguffit model.gguf --reserve-gb 1", "gguffit 0.4.0 py — VRAM + KV cache fit"],
+    ["gwflip report --quiet", "gwflip 0.4.0 go — gateway flips logged"],
     ["./playtest geoquiz --report-bugs", "geoquiz 1.6.0 web-only — reproduce, steps,\nexpected vs actual, retest the fix"]
   ];
 

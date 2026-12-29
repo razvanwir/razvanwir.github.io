@@ -91,8 +91,8 @@
           <p class="term-cmd"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">ls projects/</span></p>
           <p class="out term-out ls-out"><span class="ls-dir">bootdiff/</span>  <span class="ls-dir">geoquiz/</span>  <span class="ls-dir">gguffit/</span>  <span class="ls-dir">gwflip/</span>  <span class="ls-dir">lockoutsrc/</span>  <span class="ls-dir">loglens/</span>  <span class="ls-dir">netdiag/</span>  <span class="ls-dir">netsweep/</span>  <span class="ls-dir">pidledger/</span>  <span class="ls-dir">syssnap/</span>  <span class="ls-dir">upwatch/</span></p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">cat versions.txt</span></p>
-          <p class="out term-out">netsweep 1.4.1 py · netdiag/loglens/upwatch/syssnap 0.2.1</p>
-          <p class="out term-out">pidledger/bootdiff/gguffit/lockoutsrc/gwflip 0.3.1 · geoquiz 1.6.0 web</p>
+          <p class="out term-out">netsweep 1.4.1 py · netdiag 0.2.1 · loglens/upwatch/syssnap 0.3.0</p>
+          <p class="out term-out">pidledger 0.3.1 · bootdiff/gguffit/lockoutsrc/gwflip 0.4.0 · geoquiz 1.6.0 web</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">cd projects/geoquiz && npm start</span></p>
           <p class="out term-out">&gt; geoquiz@1.6.0 · js · web-only, nothing to install</p>
           <p class="out term-out">real county map, 50/50, multiplayer, leaderboard — I test + tune it</p>
@@ -100,25 +100,25 @@
           <p class="out term-out">netdiag 0.2.1 · py · “internet down” — which layer?</p>
           <p class="out term-out">[ok] dns resolved · [ok] tls valid · verdict: reachable, ticket-ready</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/netdiag$</span> <span class="cmd-text">cd ../loglens && python -m loglens app.log --grep error</span></p>
-          <p class="out term-out">loglens 0.2.1 · py · repeated errors bury the signal</p>
+          <p class="out term-out">loglens 0.3.0 · py · repeated errors bury the signal</p>
           <p class="out term-out">3 error groups, hourly timeline · top: ConnectionTimeout x14</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/loglens$</span> <span class="cmd-text">cd ../lockoutsrc && python -m lockoutsrc events.xml</span></p>
-          <p class="out term-out">lockoutsrc 0.3.1 · py · who keeps locking this AD account?</p>
+          <p class="out term-out">lockoutsrc 0.4.0 · py · who keeps locking this AD account?</p>
           <p class="out term-out">4740/4625 grouped by user + source machine — source named</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/lockoutsrc$</span> <span class="cmd-text">cd ../netsweep && python -m netsweep -t lab.example</span></p>
           <p class="out term-out">netsweep 1.4.1 · py · async ports + service/version + TLS</p>
           <p class="out term-out">22/tcp open ssh · 80/tcp open http · 443/tcp open https</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/netsweep$</span> <span class="cmd-text">cd ../syssnap && dotnet run --quiet</span></p>
-          <p class="out term-out">syssnap 0.2.1 · c# · system snapshot for a support ticket</p>
+          <p class="out term-out">syssnap 0.3.0 · c# · system snapshot for a support ticket</p>
           <p class="out term-out">snapshot.md written — hostname, os, disks, network, paste-ready</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/syssnap$</span> <span class="cmd-text">cd ../upwatch && go run . --file targets.txt</span></p>
-          <p class="out term-out">upwatch 0.2.1 · go · is it up, how fast, TLS expiring?</p>
+          <p class="out term-out">upwatch 0.3.0 · go · is it up, how fast, TLS expiring?</p>
           <p class="out term-out">[up] example.com 200 84ms · 3 up, 0 down — tls expiry ok</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/upwatch$</span> <span class="cmd-text">cat ../lab-tools.txt</span></p>
           <p class="out term-out">pidledger 0.3.1 py — who spawned what, JSONL timeline</p>
-          <p class="out term-out">bootdiff 0.3.1 py — new autostart since last snapshot</p>
-          <p class="out term-out">gguffit 0.3.1 py — GGUF/Ollama VRAM + KV cache fit</p>
-          <p class="out term-out">gwflip 0.3.1 go — logs every default-gateway flip</p>
+          <p class="out term-out">bootdiff 0.4.0 py — new autostart since last snapshot</p>
+          <p class="out term-out">gguffit 0.4.0 py — GGUF/Ollama VRAM + KV cache fit</p>
+          <p class="out term-out">gwflip 0.4.0 go — logs every default-gateway flip</p>
           <p class="term-cmd" data-tour><span class="prompt">razvan@lab:~/projects/upwatch$</span> <span class="cmd-text">cd ~</span></p>
           <p class="term-cmd" data-dwell="2600"><span class="prompt">razvan@lab:~$</span> <span class="cmd-text">cat greetings.txt</span></p>
           <p class="out term-out term-greeting" lang="en">razvanwir wishes you a Happy New Year!</p>
@@ -204,14 +204,14 @@
           <p><span class="dim">result →</span> a plain verdict you can paste into the ticket or escalate with.</p>
         </article>
         <article class="featured-item">
-          <p class="track-tag">highlight · loglens 0.2.1</p>
+          <p class="track-tag">highlight · loglens 0.3.0</p>
           <h3>Thousands of log lines, three real errors</h3>
           <p><span class="dim">problem →</span> the same error repeated until the useful signal is buried.</p>
           <p><span class="dim">what it does →</span> detects app / syslog / web logs, groups repeats, filters with grep, shows an hourly timeline.</p>
           <p><span class="dim">result →</span> the top error groups first, instead of scrolling raw logs.</p>
         </article>
         <article class="featured-item">
-          <p class="track-tag">highlight · lockoutsrc 0.3.1</p>
+          <p class="track-tag">highlight · lockoutsrc 0.4.0</p>
           <h3>Who keeps locking this account?</h3>
           <p><span class="dim">problem →</span> an AD account locks again and nobody knows from where.</p>
           <p><span class="dim">what it does →</span> reads 4740 / 4625 event exports and groups lockouts by user and source machine.</p>
@@ -238,19 +238,19 @@
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell">loglens/</h3>
-          <span class="pkg-meta pkg-lang" role="cell">python</span><span class="pkg-meta pkg-ver" role="cell">0.2.1</span>
+          <span class="pkg-meta pkg-lang" role="cell">python</span><span class="pkg-meta pkg-ver" role="cell">0.3.0</span>
           <p role="cell">Log analyzer — auto-detects app / syslog / Apache-Nginx, grep filtering, groups repeated errors, hourly timeline, HTTP stats.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/LogLens" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell">upwatch/</h3>
-          <span class="pkg-meta pkg-lang" role="cell">go</span><span class="pkg-meta pkg-ver" role="cell">0.2.1</span>
+          <span class="pkg-meta pkg-lang" role="cell">go</span><span class="pkg-meta pkg-ver" role="cell">0.3.0</span>
           <p role="cell">Concurrent uptime checker — HTTP(S) &amp; TCP status, latency, retries, TLS expiry warnings, watch mode, JSON output.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/UpWatch" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell">syssnap/</h3>
-          <span class="pkg-meta pkg-lang" role="cell">c#</span><span class="pkg-meta pkg-ver" role="cell">0.2.1</span>
+          <span class="pkg-meta pkg-lang" role="cell">c#</span><span class="pkg-meta pkg-ver" role="cell">0.3.0</span>
           <p role="cell">System snapshot for support tickets — hostname, OS, uptime, disks, network, optional process list. Markdown output, ready to paste.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/SysSnap" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
@@ -262,25 +262,25 @@
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell">bootdiff/</h3>
-          <span class="pkg-meta pkg-lang" role="cell">python</span><span class="pkg-meta pkg-ver" role="cell">0.3.1</span>
+          <span class="pkg-meta pkg-lang" role="cell">python</span><span class="pkg-meta pkg-ver" role="cell">0.4.0</span>
           <p role="cell">Autostart snapshot and diff — what new thing runs at boot or login since the last snapshot.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/bootdiff" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell">gguffit/</h3>
-          <span class="pkg-meta pkg-lang" role="cell">python</span><span class="pkg-meta pkg-ver" role="cell">0.3.1</span>
+          <span class="pkg-meta pkg-lang" role="cell">python</span><span class="pkg-meta pkg-ver" role="cell">0.4.0</span>
           <p role="cell">VRAM estimator for GGUF / Ollama models — weights plus KV cache per context, largest context that fits your GPU.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/gguffit" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell">lockoutsrc/</h3>
-          <span class="pkg-meta pkg-lang" role="cell">python</span><span class="pkg-meta pkg-ver" role="cell">0.3.1</span>
+          <span class="pkg-meta pkg-lang" role="cell">python</span><span class="pkg-meta pkg-ver" role="cell">0.4.0</span>
           <p role="cell">Finds the source of AD account lockouts from 4740 / 4625 event exports, grouped by user and machine.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/lockoutsrc" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
         <article class="pkg-row" role="row">
           <h3 role="cell">gwflip/</h3>
-          <span class="pkg-meta pkg-lang" role="cell">go</span><span class="pkg-meta pkg-ver" role="cell">0.3.1</span>
+          <span class="pkg-meta pkg-lang" role="cell">go</span><span class="pkg-meta pkg-ver" role="cell">0.4.0</span>
           <p role="cell">Watches the default gateway and logs every route flip with a timestamp — for “the internet keeps dropping”.</p>
           <span class="pkg-links" role="cell"><a href="https://github.com/razvanwir/gwflip" target="_blank" rel="noopener noreferrer">repo ↗</a></span>
         </article>
